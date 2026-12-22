@@ -46,3 +46,7 @@ node tests/seo.mjs
 ```
 
 Open a pull request with the page path, what changed and how you checked it. If you only write one language, flag the translation for review. See the [contribution guide](CONTRIBUTING.md) for browser tests and new pages, and the [maintainer notes](MAINTAINING.md) for framework snapshots and deployment.
+
+## License
+
+The website source, documentation and examples are licensed under the [Apache License 2.0](LICENSE). Third-party dependencies and assets retain their respective licenses.

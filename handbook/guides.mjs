@@ -10,20 +10,30 @@ export function guides({ t, link, code, table, recipe, yaml }) {
         'Run a review model and a dual-tower matcher on CPU. The offline demo initializes small models locally and needs no pretrained weights.',
       ),
       [
-        t('安装框架', 'Install Puzuo'),
+        t('从 PyPI 安装', 'Install from PyPI'),
         t(
-          '准备 Python 3.11 或更高版本。进入含有 pyproject.toml 和 examples/ 的 Puzuo 框架源码根目录。',
-          'Use Python 3.11 or later. In a fresh virtual environment, run the following from the root of the Puzuo framework checkout.',
+          '使用 Python 3.11 或更高版本。以下 Bash 命令会新建虚拟环境，并安装命令行工具和 Python 库。首次安装需要获取依赖。',
+          'Use Python 3.11 or later. These Bash commands create a virtual environment and install the CLI and Python library. The initial installation downloads dependencies.',
         ),
+        bash('python -m venv .venv\nsource .venv/bin/activate'),
+        bash('python -m pip install "puzuo>=1.0.0"\npython -m pip check\npuzuo --help'),
         t(
-          '以下示例使用 Bash 创建独立环境。首次安装需要获取 Python 依赖，安装完成后的 CPU 示例可以离线运行。',
-          'Use the framework directory containing pyproject.toml and examples/. Commands use Bash. Installation requires Python packages. Once installed, the CPU demo runs offline.',
+          '运行 `puzuo init` 可创建自己的配方。若软件源还没有 1.0.0 或更新版本，使用下面的源码安装方式。',
+          'Run `puzuo init` to create a recipe. If your package index has no release at or above 1.0.0 yet, install from source below.',
         ),
-        bash('python -m venv .venv\nsource .venv/bin/activate\npython -m pip install -e .\npuzuo --help'),
+      ],
+      [
+        t('获取示例与源码', 'Get the examples and source'),
         t(
-          '如果命令行找不到 puzuo，检查是否激活了同一个环境。可用 python -m puzuo --help 核对当前解释器加载的包。',
-          'If puzuo is missing, check the activated environment. Run python -m puzuo --help to verify the package is available to your interpreter.',
+          '离线示例需要仓库中的脚本、数据和配方。它们不包含在 wheel 中。克隆框架仓库后，在仓库根目录继续操作。',
+          'The offline demo uses scripts, data and recipes from the framework repository. The wheel does not include these files. Clone the repository and continue from its root.',
         ),
+        bash('git clone https://github.com/SolDawn/Puzuo.git\ncd Puzuo'),
+        t(
+          '如果已经安装对应版本的 PyPI 包，直接运行下一节的示例。使用源码安装时，在已激活的虚拟环境中执行以下命令。',
+          'If the matching PyPI package is installed, continue to the demo. To install from source instead, run these commands in your active virtual environment.',
+        ),
+        bash('python -m pip install -e .\npuzuo --help'),
       ],
       [
         t('运行离线示例', 'Run the offline demo'),
