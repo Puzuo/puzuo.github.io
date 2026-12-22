@@ -33,7 +33,18 @@ npm run preview
 
 将变量改回 `false` 可以阻止后续部署。若已有公开站点，还需在 Settings → Pages 中执行 Unpublish site 才能撤下在线版本。
 
-工作流使用正式域名设置 `SITE_ORIGIN`，生成规范链接、双语替代链接、分享图片地址和站点地图。本地预览默认使用相对资源路径。子路径部署可使用 `SITE_BASE=/puzuo/ npm run build`，路径首尾都要带斜杠。用 `PUZUO_REPO` 覆盖 GitHub 链接。
+### 搜索和分享
+
+设置 `SITE_ORIGIN` 后，静态构建会生成规范链接、中英文互链、默认语言链接、分享卡片、JSON-LD、`robots.txt` 和 `sitemap.xml`。首页描述项目和软件，内页提供导航路径。文档的首段同时用作搜索摘要。页面主题词由 `.vitepress/seo.ts` 维护。用 `PUZUO_REPO` 可以同时覆盖页面和结构化数据中的框架仓库链接。
+
+本地构建默认添加 `noindex` 并禁止抓取。要在本地检查正式域名下的静态文件，可执行以下命令。它们不会上传文件或向搜索引擎提交网址。
+
+```bash
+SITE_ORIGIN=https://puzuo.github.io npm run build
+SITE_ORIGIN=https://puzuo.github.io node tests/seo.mjs
+```
+
+子路径部署时，给构建和测试传入相同的 `SITE_BASE`，例如 `/puzuo/`。搜索引擎从域名根路径读取 `/robots.txt`，子路径站点需要在域名根目录配置站点地图地址。
 
 ## 内容维护
 
@@ -65,7 +76,7 @@ npm run build
 
 ### 验证
 
-构建后运行 `node tests/links.mjs` 检查站内链接和锚点。完整测试需要本机 Chromium，会在回环地址临时启动静态服务器并自动关闭。子路径构建需传入相同的 `SITE_BASE`。
+构建后运行 `node tests/links.mjs` 检查站内链接和锚点。完整测试需要本机 Chromium，会在回环地址临时启动静态服务器并自动关闭。测试时使用与构建一致的 `SITE_ORIGIN` 和 `SITE_BASE`。
 
 ```bash
 CHROME_BIN=/path/to/chromium npm test

@@ -40,7 +40,10 @@ export function commands(t) {
       ['--json', 'flag', t('为脚本输出结构化报告。', 'Emit a machine-readable report.')],
     ],
     train: [
-      t('读取模型配方，执行训练并输出本次运行目录。', 'Train a recipe and print the run directory.'),
+      t(
+        '用 YAML 配方启动模型训练，选择单卡或多卡，设置检查点保存间隔，或从已有运行恢复训练。',
+        'Train a model from a YAML recipe on one or more GPUs, set the checkpoint interval or resume a previous run.',
+      ),
       'puzuo train recipes/assembly/model.yaml --gpus 0,1 --save-steps 1',
       t(
         '示例使用两张可见的 GPU。单卡时去掉 --gpus 0,1。恢复时使用运行目录，例如 puzuo train --resume outputs/assembly/v1 --max-steps 100。',
@@ -81,8 +84,8 @@ export function commands(t) {
     ],
     evaluate: [
       t(
-        '用带标签的数据评估训练版本、检查点或导出模型。',
-        'Evaluate a run, checkpoint or export on labeled data.',
+        '用带标签的数据评估训练版本、检查点或导出模型，保存评估报告与逐条预测结果。',
+        'Evaluate a run, checkpoint or exported model on labeled data and save a metrics report and per-example predictions.',
       ),
       'puzuo evaluate outputs/review/v1 --split validation --predictions predictions.jsonl',
       t(
@@ -101,8 +104,8 @@ export function commands(t) {
     ],
     export: [
       t(
-        '从运行或检查点构建可独立加载的模型目录。',
-        'Build a standalone model directory from a run or checkpoint.',
+        '从训练运行或检查点导出可独立加载的模型，用验证集核对重载后的预测结果。',
+        'Export a standalone model from a run or checkpoint and verify its predictions against the checkpoint on labeled data.',
       ),
       'puzuo export outputs/review/v1 --verify --bundle --sample recipes/example/request.json',
       t(
@@ -136,8 +139,8 @@ export function commands(t) {
     ],
     infer: [
       t(
-        '向导出模型提交一个 JSON 请求，读取每道题的答案。',
-        'Run a JSON request against an exported model and read each answer.',
+        '加载导出模型进行本地推理。提交 JSON 请求，按问题 ID 读取答案，或提取归一化特征向量。',
+        'Run local inference with an exported model. Send a JSON request to get answers by question ID or extract normalized embeddings.',
       ),
       'puzuo infer --model outputs/review/v1/export --request recipes/example/request.json',
       t(

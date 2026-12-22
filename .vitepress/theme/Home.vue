@@ -127,8 +127,8 @@ const resources = [
         <p>
           {{
             t(
-              '铺作是面向文本和图文任务的开源框架。用预训练主干、网络层和任务头组装分类、评分、检索或图文匹配模型，在同一套工具中完成训练、评估与导出。',
-              'Puzuo is an open-source framework for composing encoders, layers and task heads into models for classification, scoring, retrieval and image–text matching. Train, evaluate and export them with the same tools.',
+              '铺作（Puzuo）是面向文本和图文任务的开源 PyTorch 训练框架。用 YAML 组合预训练主干、网络层和任务头，构建分类、评分、双塔检索或图文匹配模型，完成训练、评估与导出。',
+              'Puzuo is an open-source PyTorch training framework. Combine encoders, layers and task heads in YAML to train, evaluate and export models for classification, scoring, retrieval and image–text matching.',
             )
           }}
         </p>

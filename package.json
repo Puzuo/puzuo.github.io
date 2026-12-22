@@ -7,7 +7,7 @@
     "dev": "npm run sync && vitepress dev",
     "build": "npm run sync && vitepress build",
     "preview": "vitepress preview",
-    "test": "node tests/links.mjs && node tests/browser.cjs"
+    "test": "node tests/links.mjs && node tests/seo.mjs && node tests/browser.cjs"
   },
   "engines": {
     "node": ">=22.13.0"

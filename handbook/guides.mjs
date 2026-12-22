@@ -183,8 +183,8 @@ export function guides({ t, link, code, table, recipe, yaml }) {
     assembly: [
       t('多任务组装', 'Multi-task assembly'),
       t(
-        '审核任务要同时回答三个问题。它们可以共享主干和特征层，各自使用适合答案类型的评分头。',
-        'A review model answers three questions. Share its backbone and features while routing each task to a suitable head.',
+        '用一份 YAML 配方组装多任务审核模型。三个任务共享主干和特征层，各自使用适合答案类型的评分头。',
+        'Build a multi-task review model in YAML. Share the backbone and feature layers across three tasks and route each task to its own scoring head.',
       ),
       [
         t('共享特征', 'Shared features'),
@@ -212,8 +212,8 @@ export function guides({ t, link, code, table, recipe, yaml }) {
     networks: [
       t('双塔与计算图', 'Towers and graphs'),
       t(
-        'network 把多个输入、共享模块和交互层连接在一起。节点通过 id 命名，from 指向上游，output 选取送入评分头的结果。',
-        'Use network to connect inputs, shared modules and interaction layers. Name nodes with id, point from at predecessors and select the result with output.',
+        '在 YAML 的 network 中连接多个输入、共享模块和交互层，搭建双塔检索模型或自定义计算图。节点通过 id 命名，from 指向上游，output 选取送入评分头的结果。',
+        'Build a dual-encoder retriever or a custom computation graph in YAML. In network, use id to name nodes, from to connect them and output to select the result.',
       ),
       [
         t('双塔匹配', 'Dual-tower matching'),
@@ -277,8 +277,8 @@ export function guides({ t, link, code, table, recipe, yaml }) {
     vision: [
       t('图文输入', 'Vision and text'),
       t(
-        '图像从 state.image 进入转换器，文本提示通过 context 传递给编码器。',
-        'An image enters the transform through state.image. The prompt reaches the encoder through context.',
+        '配置图文模型的图像和文本输入。图像从 state.image 进入转换器，文本提示通过 context 传递给编码器。',
+        'Configure multimodal inputs for an image–text model. Pass the image to the transform via state.image and the text prompt to the encoder via context.',
       ),
       [
         t('联合编码', 'Joint encoding'),
@@ -394,8 +394,8 @@ export function guides({ t, link, code, table, recipe, yaml }) {
     'training-export': [
       t('训练、评估与导出', 'Training and export'),
       t(
-        '下面以基础审核配方为例。先配置本地权重和数据，再从框架根目录执行命令。',
-        'Start with the review recipe. Configure local weights and data and run these commands from the checkout root.',
+        '用 Puzuo 命令行检查配方、训练审核模型、评估结果并导出模型。先配置本地权重和数据，再从框架根目录执行命令。',
+        'Use the Puzuo CLI to check a recipe, train a review model, evaluate it and export it. Set local weights and data paths, then run these commands from the checkout root.',
       ),
       [
         t('启动训练', 'Start training'),
@@ -433,8 +433,8 @@ export function guides({ t, link, code, table, recipe, yaml }) {
     platform: [
       t('微调与多卡', 'Tuning and multi-GPU'),
       t(
-        '先检查设备、数据和执行计划，再选择微调策略和并行方式。',
-        'Inspect devices, data and the execution plan before choosing a tuner and parallel strategy.',
+        '用 Puzuo 配置 LoRA 微调和 DDP 多卡训练。先检查设备、数据和执行计划，再选择微调策略和并行方式。',
+        'Configure LoRA fine-tuning and multi-GPU training with PyTorch DDP. Check devices, data and the execution plan before choosing a strategy.',
       ),
       [
         t('规划资源', 'Plan resources'),

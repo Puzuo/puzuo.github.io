@@ -37,8 +37,8 @@ const constraints = (rule) =>
     <p class="intro">
       {{
         t(
-          '按模型位置或名称查找组件。展开查看声明的参数、依赖能力和输出。',
-          'Filter by slot or name. Expand an entry for parameters, required capabilities and outputs.',
+          '按名称或类型查找主干、网络层、任务头和损失函数。展开组件，查看可配置参数、输入要求和输出。',
+          'Find backbones, layers, task heads and loss functions by name or type. Expand a component to check its parameters, required inputs and outputs.',
         )
       }}
     </p>
@@ -63,8 +63,7 @@ const constraints = (rule) =>
     </p>
     <details v-for="{ g, r } of results" :key="g.id + '/' + r.name" :open="q === r.name">
       <summary>
-        <code>{{ r.name }}</code
-        ><span>{{ t(g.zh, g.en) }} · {{ g.field }}</span
+        <code>{{ r.name }}</code><span>{{ t(g.zh, g.en) }} · {{ g.field }}</span
         ><ChevronDown :size="17" />
       </summary>
       <p>{{ r.description }}</p>

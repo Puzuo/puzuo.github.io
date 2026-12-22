@@ -71,13 +71,29 @@ for (const lang of ['zh', 'en']) {
   const prefix = t('', 'en/')
   const docs = '/' + prefix + 'docs/'
   const depth = t(0, 1)
-  for (const [slug, name, title] of [
-    ['', 'Home', t('决策模型组装与训练框架', 'Build and train decision models')],
-    ['components/', 'Catalog', t('组件浏览器', 'Component browser')],
+  for (const [slug, name, title, description] of [
+    [
+      '',
+      'Home',
+      t('决策模型组装与训练框架', 'PyTorch framework for building and training decision models'),
+    ],
+    [
+      'components/',
+      'Catalog',
+      t('模型组件库与参数查询', 'Model components and parameters'),
+      t(
+        '浏览铺作的模型组件库，按类型或参数搜索主干、网络层、任务头和损失函数，查看输入要求、输出及可用配置。',
+        'Search the Puzuo component library for backbones, layers, task heads and losses. Check parameters, input requirements and outputs before assembling a model.',
+      ),
+    ],
   ])
     write(
       'content/' + prefix + slug + 'index.md',
-      '---\nlayout: page\ntitle: ' + title + '\n---\n' + entry(name, depth + (slug ? 2 : 1)),
+      '---\nlayout: page\ntitle: ' +
+        title +
+        (description ? '\ndescription: ' + JSON.stringify(description) : '') +
+        '\n---\n' +
+        entry(name, depth + (slug ? 2 : 1)),
     )
   const link = (id) => md(pages[id][0] + ' →', docs + route(id))
   const helpers = { t, link: (id) => '@@' + id + '@@', code, table, recipe, yaml, read }
@@ -213,10 +229,15 @@ for (const lang of ['zh', 'en']) {
   ]
   pages.catalog = [
     t('组件索引', 'Component index'),
-    md(
-      t('搜索组件、查看参数和依赖 →', 'Browse components, parameters and requirements →'),
-      '/' + prefix + 'components/',
-    ),
+    t(
+      '按配方中的位置查找组件标识和依赖能力，点击组件名查看参数与默认值。',
+      'Look up component IDs and requirements by recipe slot. Select a component to see parameters and defaults.',
+    ) +
+      '\n\n' +
+      md(
+        t('搜索组件、查看参数和依赖 →', 'Browse components, parameters and requirements →'),
+        '/' + prefix + 'components/',
+      ),
     ...components.map((g) => [
       g[lang] + ' · ' + g.field,
       table(
@@ -354,6 +375,7 @@ for (const lang of ['zh', 'en']) {
       '---\ndescription: ' +
         JSON.stringify(
           intro
+            .split('\n\n')[0]
             .replace(/@@[^@]+@@/g, '')
             .replace(/\[([^\]]+) →\]\([^)]+\)/g, '$1')
             .replaceAll(tick, ''),
