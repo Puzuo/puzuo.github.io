@@ -18,17 +18,22 @@ npm run build
 npm run preview
 ```
 
-部署时只使用 `dist/`。部署在子路径时使用 `SITE_BASE=/puzuo/ npm run build`，路径首尾都要带斜杠。用 `PUZUO_REPO` 覆盖 GitHub 链接。公开托管前请确认框架仓库可访问。
+## 构建与发布
 
-公开域名确定后，构建时设置 `SITE_ORIGIN` 为包含协议的站点域名，子路径单独通过 `SITE_BASE` 指定。构建将生成规范链接、双语替代链接、绝对分享图片地址和站点地图。未设置域名时保留相对资源路径，避免将局域网预览地址写入页面。
+官网源码统一存放在 `Puzuo/puzuo.github.io`。本地工作目录可以继续使用 `Puzuo-Website`。构建输出 `dist/` 由 Git 忽略，无需另建仓库或提交生成文件。
 
-## 更新官网
+推送至 `main`、向 `main` 提交拉取请求或手动运行 Actions 中的 Website 工作流，都会构建中英文页面并检查链接和浏览器交互。仓库私有或变量 `PAGES_ENABLED` 未设为 `true` 时，会跳过产物上传和部署。拉取请求只运行构建和测试。
 
-私有仓库 `Puzuo/Puzuo-Website` 保存工程源码。公开仓库 `Puzuo/puzuo.github.io` 的 main 分支只存放静态站点，GitHub Pages 自动从根目录发布至 [铺作官网](https://puzuo.github.io/)。
+### 正式上线时
 
-使用已登录 SolDawn 的 GitHub CLI，在官网源码目录运行 `npm run deploy`。脚本按正式域名构建当前工作区，检查链接，将生成文件提交到公开仓库。页面内容相同时跳过提交。推送后等待 GitHub Pages 完成发布即可。该命令不会提交源码，源码改动请正常提交并推送到私有仓库。
+1. 核对源码、提交历史、`content/public/` 中的下载文件及框架链接。公开仓库后，历史记录也会公开。
+2. 确定对外发布后，将仓库设为公开。进入 Settings → Pages，将 Source 设为 GitHub Actions。
+3. 在 Settings → Secrets and variables → Actions → Variables 中将仓库变量 `PAGES_ENABLED` 设为 `true`。
+4. 在 Actions → Website 选择 `main` 并运行工作流，或推送一次 `main`。构建与测试成功后，GitHub Pages 会发布 `dist/` 到 `https://puzuo.github.io/`。
 
-发布前检查 `content/public/` 内的文件和网页展示内容。所有进入站点的页面、浏览器脚本、图片与下载文件都可供公众访问。
+将变量改回 `false` 可以阻止后续部署。若已有公开站点，还需在 Settings → Pages 中执行 Unpublish site 才能撤下在线版本。
+
+工作流使用正式域名设置 `SITE_ORIGIN`，生成规范链接、双语替代链接、分享图片地址和站点地图。本地预览默认使用相对资源路径。子路径部署可使用 `SITE_BASE=/puzuo/ npm run build`，路径首尾都要带斜杠。用 `PUZUO_REPO` 覆盖 GitHub 链接。
 
 ## 内容维护
 
