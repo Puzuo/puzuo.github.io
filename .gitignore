@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vitepress/cache/
+.vitepress/generated/
+content/docs/
+content/en/docs/
+__pycache__/
+.venv/
+.ruff_cache/
+
+content/index.md
+content/en/index.md
+content/**/components/index.md

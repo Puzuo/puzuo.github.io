@@ -1,0 +1,7 @@
+extends: ../base/model.yaml
+name: review
+tasks: [noul]
+head: linear
+data:
+  train: train.jsonl
+  validation: validation.jsonl

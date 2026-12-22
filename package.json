@@ -1,0 +1,27 @@
+{
+  "name": "puzuo-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "dev": "npm run sync && vitepress dev",
+    "build": "npm run sync && vitepress build",
+    "preview": "vitepress preview",
+    "deploy": "node scripts/deploy.mjs",
+    "test": "node tests/links.mjs && node tests/browser.cjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.94.0",
+    "reka-ui": "^2.4.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0",
+    "prettier": "^3.10.3",
+    "shiki": "^2.5.0",
+    "vitepress": "1.6.4"
+  }
+}
