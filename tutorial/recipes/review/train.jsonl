@@ -1,0 +1,2 @@
+{"state": "The two invoice numbers differ.", "questions": {"review": {"type": "noul", "instructions": "Do these invoices require review?", "criteria": {"false": "No", "true": "Yes"}}}, "targets": {"review": true}}
+{"state": "Both invoices list the same number.", "questions": {"review": {"type": "noul", "instructions": "Do these invoices require review?", "criteria": {"false": "No", "true": "Yes"}}}, "targets": {"review": false}}

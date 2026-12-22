@@ -1,0 +1,8 @@
+extends: ../base/model.yaml
+name: routed
+heads:
+  noul: linear
+  choice: {name: mlp, hidden_size: 64}
+  score: ordinal
+task_losses:
+  choice: {name: focal, gamma: 2}

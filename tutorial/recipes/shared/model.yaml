@@ -1,0 +1,3 @@
+extends: ../base/model.yaml
+name: shared
+head: linear

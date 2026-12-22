@@ -1,0 +1,12 @@
+backbone:
+  path: ../../weights/mini
+data:
+  train: ../../data/train.jsonl
+  validation: ../../data/validation.jsonl
+readout: question-mean
+tuner: lora
+training:
+  epochs: 1
+  batch_size: 2
+  gradient_accumulation: 1
+  seed: 17

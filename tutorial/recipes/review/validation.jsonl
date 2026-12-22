@@ -1,0 +1,1 @@
+{"state": "Invoice A says 37. Invoice B says 42.", "questions": {"review": {"type": "noul", "instructions": "Do these invoices require review?", "criteria": {"false": "No", "true": "Yes"}}}, "targets": {"review": true}}
