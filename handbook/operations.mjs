@@ -226,8 +226,8 @@ export function operations({ t, link, code, table, read }) {
       [
         t('明确接受标准', 'Set acceptance criteria'),
         t(
-          '以下示例阈值可合并进模型配方。先按业务容忍度确定阈值，保留带标签验证集。',
-          'Merge these example thresholds into a recipe. Set tolerances for your use case and keep a labeled validation split.',
+          '导出验证默认关闭。可在导出时添加 `--verify`，也可以像下例一样在配方中开启验证。请准备带标签的验证集，并按任务需要调整阈值。',
+          'Export verification is off by default. Add `--verify` when exporting or enable it in the recipe as shown below. Keep a labeled validation split and adjust the thresholds for your task.',
         ),
         config(
           'export:\n  bundle: true\n  verify:\n    enabled: true\n    split: validation\n    min_agreement: 0.99\n    max_f1_drop: 0.01\n    max_probability_drift: 0.05',

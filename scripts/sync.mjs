@@ -6,6 +6,7 @@ import { recipeGroups } from '../handbook/recipes.mjs'
 import { readFileSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { guides } from '../handbook/guides.mjs'
+import { architecture } from '../handbook/architecture.mjs'
 import { commands, summaries } from '../handbook/commands.mjs'
 
 const read = (path) => readFileSync(path, 'utf8')
@@ -75,7 +76,7 @@ for (const lang of ['zh', 'en']) {
     [
       '',
       'Home',
-      t('决策模型组装与训练框架', 'PyTorch framework for building and training decision models'),
+      t('决策模型组装与训练框架', 'Decision model assembly and training framework'),
     ],
     [
       'components/',
@@ -99,6 +100,7 @@ for (const lang of ['zh', 'en']) {
   const helpers = { t, link: (id) => '@@' + id + '@@', code, table, recipe, yaml, read }
   const pages = {
     ...guides(helpers),
+    ...architecture(helpers),
     ...lessons(helpers),
     ...operations(helpers),
     compatibility: compatibility({ ...helpers, entry: (name) => entry(name, depth + 3) }),
@@ -250,7 +252,7 @@ for (const lang of ['zh', 'en']) {
     ]),
   ]
   const groups = [
-    [t('开始使用', 'Getting started'), ['', 'quickstart', 'guide', 'workbench', 'compatibility']],
+    [t('开始使用', 'Getting started'), ['', 'quickstart', 'architecture', 'guide', 'workbench', 'compatibility']],
     [t('动手实践', 'Hands-on labs'), ['tutorial', 'own-data', 'custom-head']],
     [t('组装模型', 'Model assembly'), ['assembly', 'networks', 'vision', 'recipes', 'components']],
     [
@@ -274,8 +276,8 @@ for (const lang of ['zh', 'en']) {
   pages[''] = [
     t('使用文档', 'Documentation'),
     t(
-      '铺作（Puzuo）用一份 YAML 配方定义文本或图文决策模型。你先定义要回答的问题和输出格式，再用标注样本训练。例如，给出一份材料，模型可以同时返回复核概率、下一步行动和紧急程度。',
-      'Puzuo builds text and image–text decision models from YAML recipes. Define the questions and the output format, then train on labeled examples. One document can yield a review probability, a next action and an urgency score.',
+      '铺作（Puzuo）是一个开源的决策模型组装与训练框架。用 YAML 配方定义文本或图文任务、模型结构和输出格式，再用标注样本训练。例如，输入一份材料，模型可以同时预测复核概率、下一步行动和紧急程度。',
+      'Puzuo is an open-source framework for building and training decision models. Define text or image–text tasks, model architecture and outputs in YAML, then train on labeled examples. From one document, a model can predict the probability of review, the next action and the urgency level.',
     ),
     [t('快速入口', 'Quick links'), entry('GuideLinks', depth + 2)],
     [

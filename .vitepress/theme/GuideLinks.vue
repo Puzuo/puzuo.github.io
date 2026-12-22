@@ -1,6 +1,7 @@
 <script setup>
 import {
   Rocket,
+  Layers,
   Grid2X2,
   Puzzle,
   LifeBuoy,
@@ -19,6 +20,12 @@ const links = [
     'docs/quickstart/',
     t('快速开始', 'Quickstart'),
     t('在 CPU 上跑通第一个模型', 'Run a first model on CPU'),
+  ],
+  [
+    Layers,
+    'docs/architecture/',
+    t('架构总览', 'Architecture'),
+    t('了解代码结构、数据流与扩展点', 'See code layout, data flow and extension points'),
   ],
   [
     Network,

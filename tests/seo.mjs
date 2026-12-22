@@ -38,7 +38,7 @@ for (const path of paths) {
   titles.add(title)
   descriptions.add(desc)
   assert.match(meta('keywords'), /Puzuo, 铺作/)
-  if (!route) assert.match(desc, en ? /PyTorch training framework/ : /训练框架/)
+  if (!route) assert.match(desc, en ? /model assembly and training framework/ : /组装与训练框架/)
   const image = 'share/' + (en ? 'en' : 'zh') + '.png'
   assert.ok(existsSync('dist/' + image))
   for (const type of ['og', 'twitter']) {

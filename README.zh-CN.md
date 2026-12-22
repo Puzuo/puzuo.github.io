@@ -7,7 +7,7 @@
 
 [English](README.md) · **简体中文**
 
-[铺作（Puzuo）](https://github.com/SolDawn/Puzuo) 是面向文本和图文任务的 PyTorch 决策模型组装与训练框架，支持模型评估和导出。这里维护项目主页、中英文使用文档、可运行的配方示例和组件库。
+[铺作（Puzuo）](https://github.com/SolDawn/Puzuo) 是一个面向文本和图文任务的开源决策模型组装与训练框架。这里维护项目主页、中英文使用文档、可运行的配方示例和组件库。
 
 [参与文档建设](CONTRIBUTING.md) · [反馈文档问题](https://github.com/Puzuo/puzuo.github.io/issues/new?template=documentation.md) · [反馈框架问题](https://github.com/SolDawn/Puzuo/issues)
 

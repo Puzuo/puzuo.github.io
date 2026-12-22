@@ -49,8 +49,8 @@ const scenarios = [
     <p>
       {{
         t(
-          '从任务需要的输出出发，选择对应的模型结构。',
-          'Start with the output you need and explore a suitable architecture.',
+          '铺作面向输出格式明确的预测任务，例如返回类别、概率、分数或排序结果。开放式对话和文章续写需要另外实现生成与训练逻辑。',
+          'Puzuo predicts structured outputs such as labels, probabilities, scores and rankings. Open-ended chat and text completion require additional generation and training logic.',
         )
       }}
     </p>

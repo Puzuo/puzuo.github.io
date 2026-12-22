@@ -31,24 +31,24 @@ const strengths = [
     Split,
     t('一个主干，多种输出', 'One backbone, multiple outputs'),
     t(
-      '同一份输入可以同时得到类别、概率和分数。各任务共享主干特征，分别选择预测头和损失函数。',
-      'Predict classes, probabilities and scores from the same input. Tasks share backbone features and keep their own heads and losses.',
+      '多个任务共享主干特征，各自配置任务头和损失函数。一个模型就能同时预测工单的处理部门和紧急程度。',
+      'Tasks share backbone features, each with its own head and loss. One model can predict both the team responsible for a ticket and its priority.',
     ),
   ],
   [
     Layers,
     t('换结构，沿用训练流程', 'Change the model, keep the trainer'),
     t(
-      '从单路分类器换成双塔或多分支网络时，在配方中调整连接方式，继续使用同一套训练与评估工具。',
-      'Move from a classifier to a dual encoder or a branching network in YAML. Keep the same training and evaluation tools.',
+      '在 YAML 中切换主干、选择特征层或添加分支。单路分类器、双塔模型和多分支网络都能沿用同一套训练、评估和导出流程。',
+      'Swap backbones, select layers or add branches in YAML. Use the same workflow to train, evaluate and export classifiers, dual encoders and multi-branch models.',
     ),
   ],
   [
     Puzzle,
     t('按需扩展，提前检查', 'Extend and check components'),
     t(
-      '将自己的 PyTorch 模块接到现有网络中。训练前就能看到哪些配置冲突、原因是什么。',
-      'Plug your own PyTorch modules into an existing network. Identify conflicting settings and their causes before training.',
+      '将自定义模块接入现有网络。训练前，铺作会检查组件能力和张量维度，指出冲突原因和对应的配置字段。',
+      'Connect custom modules to an existing model. Before training, Puzuo checks component requirements and tensor shapes, explains conflicts and identifies the fields involved.',
     ),
   ],
 ]
@@ -57,8 +57,8 @@ const features = [
     Network,
     t('网络组装', 'Model composition'),
     t(
-      '把预训练主干、网络层和任务头连接成单路或多分支网络。不同分支可以共享权重，也可以独立处理各自的输入。',
-      'Connect pretrained backbones, layers and task heads. Branches can share weights or process separate inputs.',
+      '选择 Qwen、BERT、BGE 等预训练主干，指定提取哪些层的特征、如何融合，以及将结果送入哪些任务头。',
+      'Choose a backbone such as Qwen, BERT or BGE. Select the layers to read, combine their features and route the result to task heads.',
     ),
     'docs/assembly/',
   ],
@@ -66,8 +66,8 @@ const features = [
     Workflow,
     t('兼容性检查', 'Compatibility checks'),
     t(
-      '在选择组件时了解可用的组合。训练前检查数据、任务类型和张量维度，定位冲突的配置项。',
-      'See which components work together. Before training, Puzuo flags incompatible data, task types and tensor dimensions and identifies the conflicting settings.',
+      '选择组件时查看可用组合和限制。训练前检查数据、任务类型和张量维度，按错误码和字段定位配置问题。',
+      'Review compatible components and their limits. Preflight checks cover data, task types and tensor shapes, with error codes and field names for each conflict.',
     ),
     'docs/commands/check/',
   ],
@@ -75,8 +75,8 @@ const features = [
     SlidersHorizontal,
     t('模型训练', 'Model training'),
     t(
-      '支持冻结主干、LoRA 微调和全参数训练，可使用混合精度、多卡并行和断点续训。',
-      'Freeze the backbone, train LoRA adapters or fine-tune all parameters. Puzuo supports mixed precision, distributed training and checkpoint recovery.',
+      '支持冻结主干、LoRA 微调和全参数训练。可按显存和吞吐需求规划训练，使用混合精度、多卡并行和断点续训。',
+      'Freeze the backbone, train LoRA adapters or fine-tune all parameters. Plan for GPU memory and throughput, use mixed precision, train across GPUs and resume from checkpoints.',
     ),
     'docs/planning/',
   ],
@@ -84,8 +84,8 @@ const features = [
     ChartNoAxesCombined,
     t('评估与对比', 'Evaluation and comparison'),
     t(
-      '按任务查看验证指标，并排比较不同版本的模型结构、训练曲线和预测表现。',
-      'Inspect metrics by task and compare architecture changes, training curves and predictions across runs.',
+      '按任务查看验证指标，并排比较不同版本的网络结构、训练曲线和错例，判断模型改动对预测结果的影响。',
+      'Review validation metrics by task. Compare architectures, training curves and prediction errors across runs to see how each change affects the results.',
     ),
     'docs/training-export/',
   ],
@@ -93,8 +93,8 @@ const features = [
     Box,
     t('模型导出', 'Model export'),
     t(
-      '将训练好的模型、配置和依赖清单一起打包。导出后可重新加载模型，验证预测是否一致。',
-      'Bundle the trained model with its configuration and dependencies. Reload the exported model to check that predictions match.',
+      '导出模型配置和权重。添加 --verify 可对比导出模型与检查点的预测结果并生成验证报告，添加 --bundle 可附带模型卡和依赖清单。',
+      'Export model weights and configuration. Add --verify to compare predictions against the checkpoint and generate a report. Use --bundle to include a model card and a list of dependencies.',
     ),
     'docs/delivery/',
   ],
@@ -102,8 +102,8 @@ const features = [
     Blocks,
     t('组件扩展', 'Custom components'),
     t(
-      '把自己的 PyTorch 模块注册为网络块、任务头或损失函数，在多个模型中复用，沿用框架的训练器。',
-      'Register your own PyTorch blocks, task heads and losses. Reuse them across models with the same trainer.',
+      '将自定义模块注册为主干、网络块、任务头或损失函数，在多份配方中复用，并沿用框架的检查和训练流程。',
+      'Register custom backbones, network blocks, task heads or loss functions. Reuse them across recipes with the same checks and training workflow.',
     ),
     'docs/components/',
   ],
@@ -127,8 +127,8 @@ const resources = [
         <p>
           {{
             t(
-              '铺作（Puzuo）是面向文本和图文任务的开源 PyTorch 训练框架。用 YAML 组合预训练主干、网络层和任务头，构建分类、评分、双塔检索或图文匹配模型，完成训练、评估与导出。',
-              'Puzuo is an open-source PyTorch training framework. Combine encoders, layers and task heads in YAML to train, evaluate and export models for classification, scoring, retrieval and image–text matching.',
+              '铺作（Puzuo）是一个开源的决策模型组装与训练框架。用一份 YAML 配方组合预训练主干、网络层和任务头，训练、评估并导出分类、评分、排序、检索和图文匹配模型。',
+              'Puzuo is an open-source framework for building and training decision models. Combine pretrained backbones, layers and task heads in YAML to train, evaluate and export models for classification, scoring, ranking, retrieval and image–text matching.',
             )
           }}
         </p>

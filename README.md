@@ -7,7 +7,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-[Puzuo](https://github.com/SolDawn/Puzuo) is a PyTorch framework for assembling, training and exporting decision models for text and image–text tasks. This repository contains the project homepage, English and Chinese guides, runnable recipe examples and the component catalog.
+[Puzuo](https://github.com/SolDawn/Puzuo) is an open-source framework for building and training decision models for text and image–text tasks. This repository contains the project homepage, English and Chinese guides, runnable recipe examples and the component catalog.
 
 [Contribute a change](CONTRIBUTING.md) · [Report a documentation issue](https://github.com/Puzuo/puzuo.github.io/issues/new?template=documentation.md) · [Framework issues](https://github.com/SolDawn/Puzuo/issues)
 

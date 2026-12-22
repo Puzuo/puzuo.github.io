@@ -104,13 +104,13 @@ export function commands(t) {
     ],
     export: [
       t(
-        '从训练运行或检查点导出可独立加载的模型，用验证集核对重载后的预测结果。',
-        'Export a standalone model from a run or checkpoint and verify its predictions against the checkpoint on labeled data.',
+        '从训练目录或检查点导出可独立加载的模型。可选用 `--verify` 检查导出前后的预测是否一致。',
+        'Export a standalone model from a run or checkpoint. Optionally add `--verify` to check that predictions agree after reloading.',
       ),
       'puzuo export outputs/review/v1 --verify --bundle --sample recipes/example/request.json',
       t(
-        '默认导出到运行目录的 export 子目录。检查验证报告，再用同一条请求测试推理。',
-        'By default the export is saved under the run directory. Check the verification report and test inference with the same request.',
+        '默认输出到训练目录下的 `export/`。验证和打包默认关闭，可在配方中分别启用。上例用 `--verify` 在带标签的验证集上对比预测，并用 `--bundle` 附带模型卡和依赖清单。',
+        'The default destination is `export/` under the run directory. Verification and bundling are off by default and can be enabled independently in the recipe. The example uses `--verify` to compare predictions on labeled validation data and `--bundle` to add a model card and dependency list.',
       ),
       ['directory', 'path', t('运行目录或检查点，必填。', 'Required run directory or checkpoint.')],
       ['--output', 'path', t('指定导出位置。', 'Set the destination directory.')],

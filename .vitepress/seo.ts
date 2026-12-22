@@ -4,14 +4,15 @@ export const repository = process.env.PUZUO_REPO || 'https://github.com/SolDawn/
 
 const topics: Record<string, [string, string]> = {
   '': [
-    '训练框架, PyTorch 训练框架, 模型组装, YAML 配方, 文本分类, 多任务学习, 评分模型, 双塔检索, 图文匹配, 模型导出',
-    'PyTorch training framework, model assembly, YAML recipes, text classification, multi-task learning, scoring models, dual-encoder retrieval, image–text matching, model export',
+    '训练框架, 决策模型, 模型组装, YAML 配方, 文本分类, 多任务学习, 评分模型, 双塔检索, 图文匹配, 模型导出',
+    'training framework, decision models, model assembly, YAML recipes, text classification, multi-task learning, scoring models, dual-encoder retrieval, image–text matching, model export',
   ],
   'components/': [
     '模型组件, 预训练主干, 网络层, 任务头, 损失函数',
     'model components, pretrained backbones, network layers, task heads, loss functions',
   ],
   'docs/': ['训练框架, YAML 配方, 决策模型', 'training framework, YAML recipes, decision models'],
+  'docs/architecture/': ['框架架构, 代码结构, 扩展点', 'framework architecture, code structure, extension points'],
   'docs/assembly/': ['多任务学习, 共享主干, 评分头', 'multi-task learning, shared backbone, scoring heads'],
   'docs/networks/': [
     '双塔检索, 多输入网络, 自定义计算图',
