@@ -12,8 +12,8 @@ export function guides({ t, link, code, table, recipe, yaml }) {
       [
         t('安装框架', 'Install Puzuo'),
         t(
-          '准备 Python 3.10 或更高版本。进入含有 pyproject.toml 和 examples/ 的 Puzuo 框架源码根目录。',
-          'Use Python 3.10 or later. In a fresh virtual environment, run the following from the root of the Puzuo framework checkout.',
+          '准备 Python 3.11 或更高版本。进入含有 pyproject.toml 和 examples/ 的 Puzuo 框架源码根目录。',
+          'Use Python 3.11 or later. In a fresh virtual environment, run the following from the root of the Puzuo framework checkout.',
         ),
         t(
           '以下示例使用 Bash 创建独立环境。首次安装需要获取 Python 依赖，安装完成后的 CPU 示例可以离线运行。',

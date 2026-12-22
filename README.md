@@ -1,83 +1,48 @@
-# Puzuo Website · 铺作官网
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="content/public/brand/white.svg">
+  <img src="content/public/brand/black.svg" width="48" alt="Puzuo 铺作">
+</picture>
 
-这是独立的 Vue 3 静态站点，包含项目介绍、中英文使用文档、示例配方和组件参考。VitePress 负责静态渲染、导航、搜索和主题。GitHub 菜单使用 Reka UI，图标使用 Lucide。浏览器无需访问训练服务或外部 CDN。
+# Puzuo · Website and official documentation
 
-## 开发和预览
+**English** · [简体中文](README.zh-CN.md)
 
-使用 Node.js 22.13 或更新版本。在官网仓库根目录运行以下命令。
+[Puzuo](https://github.com/SolDawn/Puzuo) is a PyTorch framework for assembling, training and exporting decision models for text and image–text tasks. This repository contains the project homepage, English and Chinese guides, runnable recipe examples and the component catalog.
+
+[Contribute a change](CONTRIBUTING.md) · [Report a documentation issue](https://github.com/Puzuo/puzuo.github.io/issues/new?template=documentation.md) · [Framework issues](https://github.com/SolDawn/Puzuo/issues)
+
+## Find the source
+
+| What you want to change | Where to start |
+| --- | --- |
+| Homepage and model diagrams | [Home.vue](.vitepress/theme/Home.vue) · [ModelGraph.vue](.vitepress/theme/ModelGraph.vue) |
+| Installation, quickstart and model assembly | [Guides](handbook/guides.mjs) |
+| Step-by-step tutorials | [Tutorials](handbook/tutorial.mjs) · [Example files](content/public/tutorial/recipes/) |
+| Training, evaluation and export | [Operations](handbook/operations.mjs) · [CLI reference](handbook/commands.mjs) |
+| Recipe descriptions and component compatibility | [Recipes](handbook/recipes.mjs) · [Support matrix](handbook/compatibility.mjs) |
+| Component browser | [Catalog.vue](.vitepress/theme/Catalog.vue) · [Interface snapshots](reference/) |
+
+## Preview locally
+
+Use Node.js 22.13 or later. The static site builds without Python, model weights or a GPU.
 
 ```bash
+git clone https://github.com/Puzuo/puzuo.github.io.git
+cd puzuo.github.io
 npm ci
 npm run dev
 ```
 
-生成静态页面并在本机查看。
+Open the local URL printed by VitePress. Visit `/docs/quickstart/` and `/en/docs/quickstart/` to compare the two languages. Restart `npm run dev` after editing `handbook/`. Vue components update live.
+
+## Make your first contribution
+
+A clearer explanation, a corrected command or a translation is welcome. For example, edit the installation paragraph in [guides.mjs](handbook/guides.mjs). Each `t(Chinese, English)` pair supplies both pages. Edit the source, then check the rendered result.
 
 ```bash
 npm run build
-npm run preview
+node tests/links.mjs
+node tests/seo.mjs
 ```
 
-## 构建与发布
-
-官网源码统一存放在 `Puzuo/puzuo.github.io`。本地工作目录可以继续使用 `Puzuo-Website`。构建输出 `dist/` 由 Git 忽略，无需另建仓库或提交生成文件。
-
-推送至 `main`、向 `main` 提交拉取请求或手动运行 Actions 中的 Website 工作流，都会构建中英文页面并检查链接和浏览器交互。仓库私有或变量 `PAGES_ENABLED` 未设为 `true` 时，会跳过产物上传和部署。拉取请求只运行构建和测试。
-
-### 正式上线时
-
-1. 核对源码、提交历史、`content/public/` 中的下载文件及框架链接。公开仓库后，历史记录也会公开。
-2. 确定对外发布后，将仓库设为公开。进入 Settings → Pages，将 Source 设为 GitHub Actions。
-3. 在 Settings → Secrets and variables → Actions → Variables 中将仓库变量 `PAGES_ENABLED` 设为 `true`。
-4. 在 Actions → Website 选择 `main` 并运行工作流，或推送一次 `main`。构建与测试成功后，GitHub Pages 会发布 `dist/` 到 `https://puzuo.github.io/`。
-
-将变量改回 `false` 可以阻止后续部署。若已有公开站点，还需在 Settings → Pages 中执行 Unpublish site 才能撤下在线版本。
-
-### 搜索和分享
-
-设置 `SITE_ORIGIN` 后，静态构建会生成规范链接、中英文互链、默认语言链接、分享卡片、JSON-LD、`robots.txt` 和 `sitemap.xml`。首页描述项目和软件，内页提供导航路径。文档的首段同时用作搜索摘要。页面主题词由 `.vitepress/seo.ts` 维护。用 `PUZUO_REPO` 可以同时覆盖页面和结构化数据中的框架仓库链接。
-
-本地构建默认添加 `noindex` 并禁止抓取。要在本地检查正式域名下的静态文件，可执行以下命令。它们不会上传文件或向搜索引擎提交网址。
-
-```bash
-SITE_ORIGIN=https://puzuo.github.io npm run build
-SITE_ORIGIN=https://puzuo.github.io node tests/seo.mjs
-```
-
-子路径部署时，给构建和测试传入相同的 `SITE_BASE`，例如 `/puzuo/`。搜索引擎从域名根路径读取 `/robots.txt`，子路径站点需要在域名根目录配置站点地图地址。
-
-## 内容维护
-
-- `.vitepress/theme/` 包含网站组件。两种 Logo 沿用同一条 SVG 路径。
-- `handbook/guides.mjs` 和 `handbook/commands.mjs` 分别维护中英文指南与命令参数。`handbook/recipes.mjs` 维护配方分类和用途。`scripts/sync.mjs` 生成文档页面和导航。改动手册后重启开发服务器。请勿编辑被 Git 忽略的自动生成文件。
-- `reference/` 和 `content/public/files/` 保存框架接口与示例快照。正常构建无需框架源码或 Python。网站不会读取框架 README 或文档 Markdown。
-- 官网提供只读的配方示例和组件说明。编辑配方和训练模型请在本地使用 `puzuo dashboard` 或命令行。
-
-### 官网首页
-
-首页介绍框架定位、模型类型和主要能力。中英文文案和结构示意图在 `.vitepress/theme/` 下的 `Home.vue`、`ModelGallery.vue` 和 `ModelGraph.vue` 中维护。使用 `npm run dev` 可实时预览，修改首页无需运行训练或更新示例数据。首页的 `RecipeShowcase.vue` 展示四段 YAML。构建时 `scripts/sync.mjs` 从 `content/public/files/recipes/` 中提取并高亮片段，下载链接指向对应的完整文件。操作步骤和命令放在文档中。
-
-- `WorkbenchTour.vue` 使用 `content/public/images/` 里的中英文工作台示例图。更新时使用已脱敏的界面，保留相同的文件名。
-- `SupportMatrix.vue` 与 `handbook/compatibility.mjs` 分别维护按结构查询的支持矩阵和具体限制。框架调整导出规则、计算图输入或多卡策略时同步核对。未确认的组合保持待验证。
-- `content/public/share/` 保存双语链接预览图。首页更改后可用 `CHROME_BIN=/path/to/chromium node scripts/share.mjs http://localhost:5173/` 从运行中的预览重新生成。
-
-### 教程示例
-
-`handbook/tutorial.mjs` 和 `handbook/operations.mjs` 维护离线实战、训练和导出指南。实战教程使用 `content/public/tutorial/recipes/` 里的小模型配方。实战三的评分头来自 `handbook/review_tanh.py`。更新示例后应在新建的离线工作目录中重新验证各步骤，核对参数量、输出字段与检查报告。公开目录只放示例配置和合成记录，训练产物保留在工作目录。
-
-### 更新框架快照
-
-在已安装框架依赖的 Python 环境中使用可信的干净 Git 检出。默认位置为 `../Puzuo`，也可以指定 `PUZUO_DIR`。脚本仅读取框架，更新官网的组件声明、命令简介、Schema、受 Git 跟踪的模型配方和品牌素材。更新后检查差异，并核对手写命令参数。
-
-```bash
-python -B scripts/snapshot.py
-npm run build
-```
-
-### 验证
-
-构建后运行 `node tests/links.mjs` 检查站内链接和锚点。完整测试需要本机 Chromium，会在回环地址临时启动静态服务器并自动关闭。测试时使用与构建一致的 `SITE_ORIGIN` 和 `SITE_BASE`。
-
-```bash
-CHROME_BIN=/path/to/chromium npm test
-```
+Open a pull request with the page path, what changed and how you checked it. If you only write one language, flag the translation for review. See the [contribution guide](CONTRIBUTING.md) for browser tests and new pages, and the [maintainer notes](MAINTAINING.md) for framework snapshots and deployment.
