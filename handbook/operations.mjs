@@ -264,6 +264,43 @@ export function operations({ t, link, code, table, read }) {
         'Narrow down the failure from the Lab 1 sandbox. Change one thing at a time and check again before training.',
       ),
       [
+        t('安装或启动失败', 'Installation or startup issues'),
+        table(
+          [t('现象', 'Symptom'), t('先检查', 'Check first')],
+          [
+            [
+              '`No matching distribution found`',
+              t(
+                '运行 `python --version` 确认至少为 3.11。若软件源只有旧版铺作，改用源码安装。若缺失的是 PyTorch，检查平台和安装源是否匹配。',
+                'Run `python --version` and check for Python 3.11 or newer. Use the source checkout if the index only offers older Puzuo releases. For PyTorch, check the platform and package index.',
+              ),
+            ],
+            [
+              '`puzuo: command not found`',
+              t(
+                '重新激活虚拟环境，运行 `python -m pip show puzuo` 查看安装位置。',
+                'Reactivate the environment and run `python -m pip show puzuo` to check its installation path.',
+              ),
+            ],
+            [
+              '`examples/offline_demo.py`',
+              t(
+                '确认已克隆框架仓库，并在包含 `examples/` 的目录执行命令。只安装 wheel 时没有示例脚本。',
+                'Run from the framework checkout containing `examples/`. The wheel omits the demo scripts.',
+              ),
+            ],
+            [
+              '`FileExistsError`',
+              t(
+                '离线示例需要新建工作目录。已有 `puzuo-sandbox` 时，换一个目录名或直接打开原来的工作台。',
+                'The demo creates a new workspace. Use a new name or open your existing `puzuo-sandbox` in the workbench.',
+              ),
+            ],
+          ],
+        ),
+        link('installation'),
+      ],
+      [
         t('判断失败发生在哪一层', 'Identify the failing stage'),
         sh(
           'puzuo check recipes/routed/model.yaml --scope recipe\npuzuo check recipes/routed/model.yaml --scope data\npuzuo check recipes/routed/model.yaml --scope train --json',

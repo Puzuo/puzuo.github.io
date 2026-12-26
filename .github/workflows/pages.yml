@@ -27,6 +27,8 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Check snapshot maintenance
+        run: python3 -B -m unittest discover -s tests -p "test_snapshot.py"
       - run: npm ci
       - run: npm run build
       - name: Check links and test the site in Chrome

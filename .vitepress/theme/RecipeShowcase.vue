@@ -1,5 +1,4 @@
 <script setup>
-import { ref } from 'vue'
 import { withBase } from 'vitepress'
 import { ChevronRight, FileCode2, Download } from '@lucide/vue'
 import Copy from './Copy.vue'
@@ -41,18 +40,18 @@ const choices = [
     ),
   ],
 ]
-const current = ref(choices[0][0])
+const current = defineModel({ type: String, required: true })
 </script>
 <template>
   <section class="wrap recipes" aria-labelledby="recipes-title">
-    <h2 id="recipes-title">
+    <h2 id="recipes-title" tabindex="-1">
       {{ t('用 YAML 定义模型结构和训练方式', 'Model architecture and training in YAML') }}
     </h2>
     <p class="intro">
       {{
         t(
-          '配方可以继承同一份基础配置，分别定义任务头、分支连接或微调参数。',
-          'Recipes can share a base configuration and specify their own task heads, network branches or fine-tuning settings.',
+          '选择一个示例，查看它如何在基础配方上定义任务头、连接分支或配置微调。下载的 YAML 保留了相对路径，请配合源码仓库中的数据和基础配方使用。',
+          'Choose an example to see how it adds heads, branches or tuning options to a base recipe. Use the downloaded YAML with the data and base recipes in the source checkout.',
         )
       }}
     </p>
@@ -83,7 +82,7 @@ const current = ref(choices[0][0])
             :href="withBase('/files/recipes/' + current + '/model.yaml')"
             download="model.yaml"
           >
-            <Download :size="15" aria-hidden="true" />{{ t('下载完整配方', 'Download full recipe') }}
+            <Download :size="15" aria-hidden="true" />{{ t('下载配方文件', 'Download YAML') }}
           </a>
         </footer>
       </div>

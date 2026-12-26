@@ -131,6 +131,10 @@ async function run() {
     await shot('puzuo-overview', true)
     const checkHome = async (locale) => {
       const graph = page.locator('.architecture')
+      const recipes = page.locator('.recipes')
+      const choices = recipes.locator('.options button')
+      const ids = ['assembly', 'dual-tower', 'hybrid', 'lora']
+      assert.equal(await choices.count(), ids.length)
       for (const [index, text] of [
         [1, /余弦相似度|Cosine similarity/],
         [2, /Cross-Attention/],
@@ -140,11 +144,18 @@ async function run() {
         assert.match(await graph.innerText(), text)
         if (process.env.SHOTS && locale === 'zh' && index && page.viewportSize().width > 1000)
           await graph.screenshot({ path: process.env.SHOTS + '/puzuo-graph-' + index + '.png' })
+        const jump = graph.locator('figcaption a')
+        const recipe = ids[index] + '/model.yaml'
+        assert.equal(await jump.locator('code').innerText(), recipe)
+        assert.equal(await jump.getAttribute('href'), '#recipes-title')
+        await jump.click()
+        await page.waitForFunction(() => location.hash === '#recipes-title')
+        assert.equal(await choices.nth(index).getAttribute('aria-pressed'), 'true')
+        assert.equal(
+          await recipes.locator('a[download]').getAttribute('href'),
+          base + 'files/recipes/' + recipe,
+        )
       }
-      const recipes = page.locator('.recipes')
-      const choices = recipes.locator('.options button')
-      const ids = ['assembly', 'dual-tower', 'hybrid', 'lora']
-      assert.equal(await choices.count(), ids.length)
       for (const [i, id] of ids.entries()) {
         await choices.nth(i).click()
         assert.equal(await choices.nth(i).getAttribute('aria-pressed'), 'true')

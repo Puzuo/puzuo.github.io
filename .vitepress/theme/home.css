@@ -1,12 +1,17 @@
+.landing {
+  background: radial-gradient(
+    ellipse 48% 430px at 75% 210px,
+    color-mix(in srgb, var(--vp-c-brand-soft) 66%, transparent),
+    transparent
+  );
+}
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: 5%;
-}
-.hero {
-  padding: 54px 0 58px;
-  min-height: 540px;
+  padding: 58px 0;
+  min-height: 552px;
 }
 .hero h1 {
   font-size: clamp(25px, 3.12vw, 40px);
@@ -16,7 +21,7 @@
   text-wrap: balance;
 }
 .hero h1:lang(en) {
-  font-size: clamp(27px, 2.95vw, 38px);
+  font-size: clamp(29px, 3.35vw, 42px);
 }
 .wordmark {
   display: block;
@@ -43,8 +48,26 @@
 }
 .hero p {
   font-size: 17px;
-  margin: 20px 0 28px;
+  margin: 20px 0 30px;
   max-width: 520px;
+}
+.project-facts,
+.project-facts a {
+  display: flex;
+  align-items: center;
+}
+.project-facts {
+  gap: 10px 18px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+}
+.project-facts a {
+  gap: 6px;
+}
+.project-facts a:hover {
+  color: var(--vp-c-brand-1);
 }
 .tensor {
   width: 100%;
@@ -83,6 +106,7 @@
 }
 .btn.primary {
   background: var(--vp-c-brand-3);
+  box-shadow: 0 3px 8px #245eda24;
   color: white;
   border-color: transparent;
 }
@@ -157,8 +181,21 @@
 .reasons {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5%;
-  margin-top: 30px;
+  margin-top: 32px;
+}
+@media (min-width: 821px) {
+  .reasons article {
+    padding-inline: clamp(18px, 2.7vw, 36px);
+  }
+  .reasons article:first-child {
+    padding-left: 0;
+  }
+  .reasons article:last-child {
+    padding-right: 0;
+  }
+  .reasons article + article {
+    border-left: 1px solid var(--vp-c-divider);
+  }
 }
 .reasons svg {
   color: var(--vp-c-brand-1);
@@ -293,6 +330,10 @@
   .hero p {
     font-size: 15px;
   }
+  .project-facts {
+    gap: 8px 12px;
+    font-size: 12px;
+  }
   .hero .actions {
     gap: 10px;
   }
@@ -322,6 +363,7 @@
     font-size: clamp(46px, 13vw, 60px);
     margin-bottom: 12px;
   }
+  .project-facts,
   .hero .actions {
     justify-content: center;
   }
@@ -342,6 +384,12 @@
   }
 }
 @media (max-width: 380px) {
+  .project-facts {
+    gap: 8px;
+  }
+  .project-facts svg {
+    display: none;
+  }
   .hero .actions {
     gap: 9px;
   }

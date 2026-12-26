@@ -16,6 +16,10 @@
   --edge3: #a5c7fc;
   --vp-sidebar-width: 268px;
   --vp-code-font-size: 13px;
+  --vp-c-gutter: var(--vp-c-divider);
+  --vp-code-color: var(--vp-c-brand-2);
+  --vp-code-bg: var(--vp-c-brand-soft);
+  --vp-code-block-bg: var(--vp-c-bg-soft);
 }
 .dark {
   --vp-c-brand-1: #8db5ff;
@@ -38,6 +42,10 @@
 .dark .tensor > rect,
 .dark .tensor > g:nth-of-type(1) {
   opacity: 0.36;
+}
+/* Preserve title weight when the local CJK fallback has only a regular face. */
+:lang(zh) :is(h1, h2, h3, h4, strong, .VPNavBarTitle, .VPSidebarItem.level-0 > .item .text) {
+  font-synthesis: weight;
 }
 .VPNavBarTitle .title {
   font-size: 21px !important;
@@ -63,11 +71,23 @@
   margin: auto;
 }
 .kicker {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 13px;
   color: var(--vp-c-brand-1);
-  margin-bottom: 10px;
+  margin-bottom: 14px;
   font-weight: 600;
+}
+.kicker::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+}
+.vp-doc h1 {
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 .vp-doc h1 + p {
   font-size: 17px;
@@ -76,14 +96,47 @@
 }
 .vp-doc h2 {
   letter-spacing: -0.02em;
-  margin-top: 34px;
-  padding-top: 24px;
+  margin-top: 44px;
+  padding-top: 28px;
+  text-wrap: balance;
 }
 .vp-doc p {
   line-height: 1.85;
 }
+.vp-doc :is(p, li) {
+  text-wrap: pretty;
+}
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--vp-c-divider);
+}
 .vp-doc table {
-  border-radius: 8px;
+  border-radius: 10px;
+}
+.vp-doc > div > table,
+.tool details .vp-doc table {
+  border: 1px solid var(--vp-c-divider);
+  border-collapse: separate;
+  border-spacing: 0;
+  width: fit-content;
+  max-width: 100%;
+}
+.vp-doc > div > table :is(td, th),
+.tool details .vp-doc table :is(td, th) {
+  border: 0;
+}
+.vp-doc > div > table td,
+.tool details .vp-doc table td {
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 14px;
+  vertical-align: top;
+}
+.vp-doc > div > table tbody tr:nth-child(even),
+.tool details .vp-doc table tbody tr:nth-child(even) {
+  background: transparent;
+}
+.vp-doc > div > table tbody tr:hover,
+.tool details .vp-doc table tbody tr:hover {
+  background: var(--vp-c-bg-alt);
 }
 .vp-doc th,
 .vp-doc td {
@@ -91,15 +144,18 @@
   line-height: 1.65;
   padding: 11px 15px;
 }
-.vp-doc td:first-child {
-  white-space: nowrap;
+.vp-doc > div > table td:first-child,
+.tool details .vp-doc td:first-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 8em;
 }
 .vp-doc :not(pre) > code {
   overflow-wrap: anywhere;
 }
 .vp-doc .guide-links {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 20px;
 }
@@ -107,25 +163,41 @@
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 6px 10px;
+  gap: 4px 10px;
   border: 1px solid var(--vp-c-divider);
   padding: 16px;
   border-radius: 10px;
   text-decoration: none;
   line-height: 1.6;
 }
+.guide-links a svg:first-child {
+  grid-row: span 2;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  background: var(--vp-c-brand-soft);
+  border-radius: 10px;
+}
+.guide-links a svg:last-of-type {
+  color: var(--vp-c-text-2);
+  width: 14px;
+}
 .guide-links a strong {
   color: var(--vp-c-text-1);
   font-size: 15px;
 }
 .guide-links span {
-  grid-column: 1/-1;
+  grid-column: 2/-1;
   font-size: 14px;
   color: var(--vp-c-text-2);
 }
 .vp-doc .guide-links a:hover {
   background: var(--vp-c-bg-soft);
   border-color: var(--vp-c-brand-1);
+}
+.VPSidebarItem.level-1 > .item:hover {
+  background: var(--vp-c-bg);
+  border-radius: 6px;
 }
 .VPSidebarItem.level-1.is-active > .item {
   background: var(--vp-c-brand-soft);

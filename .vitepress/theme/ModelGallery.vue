@@ -1,5 +1,5 @@
 <script setup>
-import { ArrowRight } from '@lucide/vue'
+import { ArrowRight, ArrowUpRight } from '@lucide/vue'
 import { useSite } from './site'
 const { t, link } = useSite()
 const models = [
@@ -10,6 +10,7 @@ const models = [
       'Identify topics, categories or intent with single-label or multi-label classifiers.',
     ),
     [1, 1, 2],
+    'own-data/',
   ],
   [
     t('多任务预测', 'Multi-task prediction'),
@@ -18,6 +19,7 @@ const models = [
       'Share a backbone across tasks that predict labels, probabilities or continuous scores.',
     ),
     [1, 1, 3],
+    'assembly/',
   ],
   [
     t('双塔检索', 'Dual-encoder retrieval'),
@@ -26,6 +28,7 @@ const models = [
       'Encode queries and documents separately to retrieve relevant items by vector similarity.',
     ),
     [2, 2, 1],
+    'networks/',
   ],
   [
     t('候选排序', 'Candidate ranking'),
@@ -34,6 +37,7 @@ const models = [
       'Score candidates in context to rank search results or select the best option.',
     ),
     [3, 3, 1],
+    t('recipes/#匹配与检索', 'recipes/#matching-and-retrieval'),
   ],
   [
     t('图文匹配', 'Image–text matching'),
@@ -42,6 +46,7 @@ const models = [
       'Combine visual and text features to match images with descriptions or retrieve results across modalities.',
     ),
     [2, 1, 1],
+    'vision/',
   ],
   [
     t('自定义网络', 'Custom networks'),
@@ -50,6 +55,7 @@ const models = [
       'Combine Transformer, Mamba and MoE blocks with custom depth, branches and feature interactions.',
     ),
     [2, 2, 2, 1],
+    'networks/',
   ],
 ]
 const x = (i, counts) => 10 + (92 * i) / (counts.length - 1)
@@ -79,7 +85,7 @@ function connections(counts) {
       /></a>
     </div>
     <div class="models">
-      <article v-for="[name, description, shape] in models" :key="name">
+      <article v-for="[name, description, shape, guide] in models" :key="name">
         <svg viewBox="0 0 112 52" width="106" height="49" aria-hidden="true">
           <path :d="connections(shape)" fill="none" stroke="currentColor" stroke-width="1.5" />
           <g v-for="(count, i) in shape" :key="i">
@@ -103,7 +109,9 @@ function connections(counts) {
             />
           </g>
         </svg>
-        <h3>{{ name }}</h3>
+        <h3>
+          <a :href="link('docs/' + guide)">{{ name }}<ArrowUpRight :size="15" aria-hidden="true" /></a>
+        </h3>
         <p>{{ description }}</p>
       </article>
     </div>
@@ -120,11 +128,33 @@ function connections(counts) {
   margin-top: 28px;
 }
 article {
+  position: relative;
   padding: 22px 24px 24px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 14px;
 }
-svg {
+h3 a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+h3 svg {
+  flex: none;
+  color: var(--vp-c-text-2);
+}
+article:has(a:hover),
+article:focus-within {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 42%, transparent);
+  box-shadow: 0 4px 20px #173e800a;
+}
+article:hover a,
+article:hover h3 svg,
+article > svg {
   color: var(--vp-c-brand-1);
 }
 h3 {
@@ -156,7 +186,7 @@ p {
     gap: 6px 12px;
     padding: 14px 18px;
   }
-  svg {
+  article > svg {
     grid-column: 2;
     grid-row: 1;
     width: 78px;

@@ -4,9 +4,9 @@
 
 ## Pick a change · 选择改动
 
-Fix a typo, improve a translation or add a missing step. You can open a small pull request directly. For a larger rewrite, share the affected page and what the reader should be able to do in a [documentation issue](https://github.com/Puzuo/puzuo.github.io/issues/new?template=documentation.md). Report problems with training, export or the local workbench in the [framework repository](https://github.com/SolDawn/Puzuo/issues).
+Small fixes and translations are welcome as pull requests here. Report [documentation issues](https://github.com/SolDawn/Puzuo/issues/new?template=documentation.yml). Include the page URL, language, expected result and the step that caused trouble. For larger rewrites, explain what readers should be able to do with the revised page.
 
-错字、翻译和缺失的操作步骤都可以直接提交 PR。计划大幅调整文档时，欢迎先在[文档议题](https://github.com/Puzuo/puzuo.github.io/issues/new?template=documentation.md)里说明页面和读者想完成的任务。训练、导出或本地工作台本身的问题请提交到[框架仓库](https://github.com/SolDawn/Puzuo/issues)。
+错字、翻译和缺失的操作步骤都可以直接在此仓库提交 PR。请在[铺作文档问题模板](https://github.com/SolDawn/Puzuo/issues/new?template=documentation.yml)里附上页面网址、语言、预期结果和遇到问题的步骤。计划大幅调整文档时，欢迎先说明读者希望通过这篇文档完成什么任务。
 
 ## Edit and preview · 编辑与预览
 

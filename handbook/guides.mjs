@@ -10,30 +10,19 @@ export function guides({ t, link, code, table, recipe, yaml }) {
         'Run a review model and a dual-tower matcher on CPU. The offline demo initializes small models locally and needs no pretrained weights.',
       ),
       [
-        t('从 PyPI 安装', 'Install from PyPI'),
+        t('准备环境', 'Set up the environment'),
         t(
-          '使用 Python 3.11 或更高版本。以下 Bash 命令会新建虚拟环境，并安装命令行工具和 Python 库。首次安装需要获取依赖。',
-          'Use Python 3.11 or later. These Bash commands create a virtual environment and install the CLI and Python library. The initial installation downloads dependencies.',
+          '下面的 Bash 命令适用于 Linux CPU 环境，需要 Git 和 Python 3.11 或更高版本。首次安装需要联网。已安装对应版本并且有源码时，直接从框架根目录运行下一节的命令。',
+          'The Bash commands below target a Linux CPU environment with Git and Python 3.11 or later. Setup needs an internet connection. If you have a matching installation and source checkout, skip to the next section in the repository root.',
         ),
-        bash('python -m venv .venv\nsource .venv/bin/activate'),
-        bash('python -m pip install "puzuo>=1.0.0"\npython -m pip check\npuzuo --help'),
+        bash(
+          'git clone https://github.com/SolDawn/Puzuo.git\ncd Puzuo\npython -m venv .venv\nsource .venv/bin/activate\npython -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu\npython -m pip install -e .\npython -m pip check\npuzuo --help',
+        ),
         t(
-          '运行 `puzuo init` 可创建自己的配方。若软件源还没有 1.0.0 或更新版本，使用下面的源码安装方式。',
-          'Run `puzuo init` to create a recipe. If your package index has no release at or above 1.0.0 yet, install from source below.',
+          '使用 GPU 或 PyPI 时请先查看安装指南。示例依赖仓库里的 `examples/`、`recipes/` 和 `data/`，需要保留源码目录。',
+          'For GPU or PyPI setup, see the installation guide first. Keep the checkout for the demo scripts, recipes and data in `examples/`, `recipes/` and `data/`.',
         ),
-      ],
-      [
-        t('获取示例与源码', 'Get the examples and source'),
-        t(
-          '离线示例需要仓库中的脚本、数据和配方。它们不包含在 wheel 中。克隆框架仓库后，在仓库根目录继续操作。',
-          'The offline demo uses scripts, data and recipes from the framework repository. The wheel does not include these files. Clone the repository and continue from its root.',
-        ),
-        bash('git clone https://github.com/SolDawn/Puzuo.git\ncd Puzuo'),
-        t(
-          '如果已经安装对应版本的 PyPI 包，直接运行下一节的示例。使用源码安装时，在已激活的虚拟环境中执行以下命令。',
-          'If the matching PyPI package is installed, continue to the demo. To install from source instead, run these commands in your active virtual environment.',
-        ),
-        bash('python -m pip install -e .\npuzuo --help'),
+        link('installation'),
       ],
       [
         t('运行离线示例', 'Run the offline demo'),
@@ -61,8 +50,19 @@ export function guides({ t, link, code, table, recipe, yaml }) {
           'puzuo infer --model ./puzuo-sandbox/outputs/triage/v1/export --request ./puzuo-sandbox/request.json',
         ),
         t(
-          '预期 usage.answered_questions 为 3。若目标目录已存在，换一个新目录或直接使用已有示例，无需清空它。',
-          'Expect usage.answered_questions to equal 3. If the directory already exists, choose a fresh directory or reuse the existing example.',
+          '两份报告都应显示 `"passed": true`，表示导出模型与训练检查点的预测在容差内一致。推理结果中的 `usage.answered_questions` 应为 `3`。',
+          'Both reports should show `"passed": true`, confirming the exported predictions match the checkpoints within tolerance. The inference response should show `usage.answered_questions` equal to `3`.',
+        ),
+        table(
+          [t('配方', 'Recipe'), t('输入', 'Input'), t('输出', 'Output')],
+          [
+            [
+              '`triage`',
+              t('一份材料和三个问题', 'A document and three questions'),
+              t('复核概率、下一步行动和紧急程度', 'Review probability, next action and urgency'),
+            ],
+            ['`matching`', t('两段文本', 'A pair of texts'), t('匹配分数', 'Match score')],
+          ],
         ),
         link('tutorial'),
       ],
@@ -82,6 +82,83 @@ export function guides({ t, link, code, table, recipe, yaml }) {
         ),
         bash(check + '\npuzuo train recipes/example/model.yaml'),
         link('training-export'),
+        link('troubleshooting'),
+      ],
+    ],
+    installation: [
+      t('安装与环境检查', 'Installation and environment'),
+      t(
+        '按设备选择 PyTorch，再从源码或 PyPI 安装铺作。用同一个 Python 环境检查依赖、设备与命令行入口。',
+        'Choose a PyTorch build for your device, install Puzuo from source or PyPI, then verify the dependencies, device and CLI in one Python environment.',
+      ),
+      [
+        t('选择安装方式', 'Choose an installation method'),
+        table(
+          [t('目标', 'Goal'), t('建议', 'Start with')],
+          [
+            [t('第一次运行示例', 'Run the demo'), link('quickstart')],
+            [
+              t('修改框架或使用仓库配方', 'Edit Puzuo or try repository recipes'),
+              t('源码安装', 'Source checkout'),
+            ],
+            [
+              t('在自己的工程里使用命令行或 Python 库', 'Use the CLI or library in an existing project'),
+              t('PyPI 包', 'PyPI package'),
+            ],
+          ],
+        ),
+        t(
+          '使用 Python 3.11 或更高版本，推荐 3.12。下面的 Bash 命令创建独立环境。每次打开新终端时，在同一目录重新激活环境。',
+          'Use Python 3.11 or later. We recommend 3.12. These Bash commands create an isolated environment. Reactivate it from the same directory in each new terminal.',
+        ),
+        bash('python --version\npython -m venv .venv\nsource .venv/bin/activate'),
+        t(
+          'Windows PowerShell 用户可将最后一行改成 `.venv\\Scripts\\Activate.ps1`。',
+          'In Windows PowerShell, replace the last line with `.venv\\Scripts\\Activate.ps1`.',
+        ),
+      ],
+      [
+        t('选择 CPU 或 GPU', 'Choose CPU or GPU'),
+        t(
+          '**仅使用 CPU**　Linux 或 Windows 的 CPU 环境可以先安装 CPU 版 PyTorch。首次安装需要联网，离线示例不会下载模型权重。',
+          '**CPU only**  On Linux or Windows, install the CPU build first. Initial setup downloads dependencies. The offline demo needs no model downloads.',
+        ),
+        bash('python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu'),
+        t(
+          '**使用 NVIDIA GPU**　按驱动和平台选择兼容的 [PyTorch 构建](https://pytorch.org/get-started/locally/)，在当前环境安装 2.13 或 2.14 系列。跳过上面的 CPU 安装命令。在已经安装 PyTorch 的环境中，先查看下方设备检查结果。',
+          '**NVIDIA GPU**  Skip the CPU command. Choose a [PyTorch build](https://pytorch.org/get-started/locally/) from the 2.13 or 2.14 series for your platform and driver. If PyTorch is already installed, check the detected device below first.',
+        ),
+      ],
+      [
+        t('从源码安装', 'Install from source'),
+        t(
+          '需要离线示例、数据或配方时，克隆框架仓库。可编辑安装会直接使用当前检出的代码。已经克隆过仓库时，从仓库根目录执行最后一行。',
+          'Clone the framework for the demo, sample data and recipes. An editable install uses the code in this checkout. If you already cloned it, run only the last command from its root.',
+        ),
+        bash('git clone https://github.com/SolDawn/Puzuo.git\ncd Puzuo\npython -m pip install -e .'),
+      ],
+      [
+        t('从 PyPI 安装', 'Install from PyPI'),
+        t(
+          '已从源码安装可跳过这一步。命令要求软件源提供 1.0.0 或更新的发行包。若只看到旧版，请按上节从源码安装。安装包提供命令行和 Python 库，示例文件随源代码分发。',
+          'Skip this step after a source install. The package index must offer version 1.0.0 or later. If only older releases are available, use the source checkout above. The wheel provides the CLI and Python library. Example files ship with the source.',
+        ),
+        bash('python -m pip install "puzuo>=1.0.0"'),
+      ],
+      [
+        t('确认环境', 'Verify the environment'),
+        bash(
+          'python -m pip check\npython -c "import torch; print(torch.__version__, torch.cuda.is_available())"\npuzuo --help',
+        ),
+        t(
+          'CPU 环境输出 `False` 属于正常情况。若计划在 NVIDIA GPU 上训练，应先确认输出为 `True`。如果找不到命令，运行 `python -m puzuo --help` 确认当前解释器是否装有铺作。',
+          '`False` is expected on CPU. For NVIDIA GPU training, confirm the result is `True`. If the shell cannot find the command, try `python -m puzuo --help` to check the active interpreter.',
+        ),
+        t(
+          '准备好自己的数据和权重后，用 `puzuo init` 逐步选择组件。想先体验完整流程，可在源码仓库中运行离线示例。',
+          'Use `puzuo init` to select components for your own weights and data, or run the offline demo in the source checkout.',
+        ),
+        link('quickstart'),
         link('troubleshooting'),
       ],
     ],
@@ -500,6 +577,13 @@ export function guides({ t, link, code, table, recipe, yaml }) {
         '比较同一批数据上的训练速度和显存。先固定模型、序列长度、设备、批量和优化步数。',
         'Compare throughput and memory on identical inputs. Fix model, sequence lengths, devices, batch size and update count.',
       ),
+      [
+        t('如何看历史数据', 'Read historical measurements'),
+        t(
+          '仓库中的 [H100 训练记录](https://github.com/SolDawn/Puzuo/blob/main/benchmarks/results/execution-h100.json) 来自 PyTorch 2.11.0、Transformers 5.12.1 和 PEFT 0.20.0。它们用于解释当时的优化取舍。评估当前版本时，请在目标设备上用自己的配方复测。',
+          'The [H100 training trials](https://github.com/SolDawn/Puzuo/blob/main/benchmarks/results/execution-h100.json) used PyTorch 2.11.0, Transformers 5.12.1 and PEFT 0.20.0. These historical measurements illustrate the trade-offs in that environment. Benchmark your own recipe on the target device to evaluate the current release.',
+        ),
+      ],
       [
         t('测量真实步骤', 'Measure real steps'),
         bash('puzuo profile recipes/lora/model.yaml --device cuda --steps 3'),

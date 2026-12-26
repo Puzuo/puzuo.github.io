@@ -1,4 +1,6 @@
 <script setup>
+import { ref } from 'vue'
+import { data as project } from './project.data'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -11,6 +13,7 @@ import {
   Scale,
   Layers,
   Split,
+  Terminal,
   Puzzle,
   History,
   SlidersHorizontal,
@@ -26,29 +29,30 @@ import UseCases from './UseCases.vue'
 import './home.css'
 
 const { t, link, zh, repo } = useSite()
+const selectedRecipe = ref('assembly')
 const strengths = [
   [
     Split,
-    t('一个主干，多种输出', 'One backbone, multiple outputs'),
+    t('共享主干，独立预测', 'One backbone, many outputs'),
     t(
-      '多个任务共享主干特征，各自配置任务头和损失函数。一个模型就能同时预测工单的处理部门和紧急程度。',
-      'Tasks share backbone features, each with its own head and loss. One model can predict both the team responsible for a ticket and its priority.',
+      '处理同一份工单时，分类头判断由哪个部门接单，评分头预测优先级。每个任务都能单独设置损失函数和权重。',
+      'Share ticket features across tasks. One head assigns a team and another predicts priority. Each head can use its own loss function and weight.',
     ),
   ],
   [
     Layers,
-    t('换结构，沿用训练流程', 'Change the model, keep the trainer'),
+    t('换结构，复用训练流程', 'Reuse the training workflow'),
     t(
-      '在 YAML 中切换主干、选择特征层或添加分支。单路分类器、双塔模型和多分支网络都能沿用同一套训练、评估和导出流程。',
-      'Swap backbones, select layers or add branches in YAML. Use the same workflow to train, evaluate and export classifiers, dual encoders and multi-branch models.',
+      '在配方里换主干、选特征层或添加分支。从单路分类器到双塔检索模型，训练、评估和导出的命令都一样。',
+      'Swap backbones or add branches in YAML. The same commands train, evaluate and export a classifier or a dual encoder.',
     ),
   ],
   [
     Puzzle,
-    t('按需扩展，提前检查', 'Extend and check components'),
+    t('自由扩展，训练前检查', 'Extend and check components'),
     t(
-      '将自定义模块接入现有网络。训练前，铺作会检查组件能力和张量维度，指出冲突原因和对应的配置字段。',
-      'Connect custom modules to an existing model. Before training, Puzuo checks component requirements and tensor shapes, explains conflicts and identifies the fields involved.',
+      '接入自定义网络层或任务头时，先检查输入、输出和张量维度。若组件冲突，铺作会指出原因和对应字段。',
+      'Connect your own layer or task head. Before training, check input and output shapes and trace conflicts to the exact recipe fields.',
     ),
   ],
 ]
@@ -127,8 +131,8 @@ const resources = [
         <p>
           {{
             t(
-              '铺作（Puzuo）是一个开源的决策模型组装与训练框架。用一份 YAML 配方组合预训练主干、网络层和任务头，训练、评估并导出分类、评分、排序、检索和图文匹配模型。',
-              'Puzuo is an open-source framework for building and training decision models. Combine pretrained backbones, layers and task heads in YAML to train, evaluate and export models for classification, scoring, ranking, retrieval and image–text matching.',
+              '铺作是面向文本与图文任务的开源框架。用 YAML 组合预训练主干、网络层和任务头，用同一套流程训练、评估并导出分类器、评分模型、双塔检索和图文匹配模型。',
+              'Combine pretrained backbones, layers and task heads in YAML. Train, evaluate and export text classifiers, scoring models, dual encoders and image–text matchers with one open-source framework.',
             )
           }}
         </p>
@@ -138,8 +142,21 @@ const resources = [
           /></a>
           <RepoActions />
         </div>
+        <nav class="project-facts" :aria-label="t('开源项目资源', 'Project resources')">
+          <a :href="repo + '/blob/HEAD/LICENSE'" target="_blank" rel="noopener">
+            <Scale :size="15" aria-hidden="true" />Apache 2.0
+          </a>
+          <a :href="link('components/')">
+            <Blocks :size="15" aria-hidden="true" />{{ project.componentCount }}
+            {{ t('个组件', 'components') }}
+          </a>
+          <a :href="link('docs/commands/')">
+            <Terminal :size="15" aria-hidden="true" />{{ project.commandCount }}
+            {{ t('条命令', 'commands') }}
+          </a>
+        </nav>
       </div>
-      <ModelGraph />
+      <ModelGraph @view-recipe="selectedRecipe = $event" />
     </section>
     <section class="strengths band">
       <div class="wrap">
@@ -159,7 +176,7 @@ const resources = [
       </div>
     </section>
     <ModelGallery />
-    <RecipeShowcase />
+    <RecipeShowcase v-model="selectedRecipe" />
     <section class="capabilities band">
       <div class="wrap">
         <div class="section-heading">

@@ -73,11 +73,7 @@ for (const lang of ['zh', 'en']) {
   const docs = '/' + prefix + 'docs/'
   const depth = t(0, 1)
   for (const [slug, name, title, description] of [
-    [
-      '',
-      'Home',
-      t('决策模型组装与训练框架', 'Decision model assembly and training framework'),
-    ],
+    ['', 'Home', t('决策模型组装与训练框架', 'Decision model assembly and training framework')],
     [
       'components/',
       'Catalog',
@@ -214,11 +210,12 @@ for (const lang of ['zh', 'en']) {
     [
       t('在本地使用', 'Use a recipe locally'),
       t(
-        '在框架仓库根目录运行命令。先准备配方指定的本地权重和数据。示例可能通过 extends 继承其他配方，请保留相对目录结构。',
-        'Run commands from the framework checkout with local weights and data in place. Recipes may inherit from other files via extends. Preserve their relative paths.',
+        '配方链接打开单个 YAML 文件。要运行示例，请先克隆框架仓库并准备本地权重与数据。保留 `extends` 引用的父配方和原有目录结构。以下命令使用 `weights/Qwen3-0.6B`，从框架根目录运行。',
+        'Each link opens a single YAML file. To run a recipe, clone the framework and prepare its local weights and data. Keep parent recipes referenced by `extends` in their original locations. The commands below use `weights/Qwen3-0.6B` from the repository root.',
       ),
       code('bash', 'puzuo check recipes/example/model.yaml\npuzuo train recipes/example/model.yaml'),
       link('quickstart'),
+      link('installation'),
     ],
     ...groupsByTask.map(([title, guide, items]) => [
       title,
@@ -252,7 +249,10 @@ for (const lang of ['zh', 'en']) {
     ]),
   ]
   const groups = [
-    [t('开始使用', 'Getting started'), ['', 'quickstart', 'architecture', 'guide', 'workbench', 'compatibility']],
+    [
+      t('开始使用', 'Getting started'),
+      ['', 'quickstart', 'installation', 'architecture', 'guide', 'workbench', 'compatibility'],
+    ],
     [t('动手实践', 'Hands-on labs'), ['tutorial', 'own-data', 'custom-head']],
     [t('组装模型', 'Model assembly'), ['assembly', 'networks', 'vision', 'recipes', 'components']],
     [

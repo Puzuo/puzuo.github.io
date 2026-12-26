@@ -2,6 +2,13 @@
 
 [贡献指南](CONTRIBUTING.md) · [English](README.md) · [简体中文](README.zh-CN.md)
 
+| 任务 | 快速入口 |
+| --- | --- |
+| 修改双语文案或新增页面 | [贡献指南](CONTRIBUTING.md) |
+| 核对命令、组件、配方或品牌素材 | [更新框架快照](#更新框架快照) |
+| 检查生产域名与搜索索引 | [搜索和分享](#搜索和分享) |
+| 发布或撤下官网 | [正式上线时](#正式上线时) |
+
 ## 构建与发布
 
 官网源码统一存放在 `Puzuo/puzuo.github.io`。构建输出 `dist/` 由 Git 忽略，无需提交生成文件。
@@ -10,7 +17,7 @@
 
 ### 正式上线时
 
-1. 核对源码、提交历史、`content/public/` 中的下载文件及框架链接。公开仓库后，历史记录也会公开。
+1. 确认官网引用的框架仓库、安装版本和示例均可访问。核对源码、提交历史、`content/public/` 中的下载文件及框架链接。公开仓库后，历史记录也会公开。
 2. 确定对外发布后，将仓库设为公开。进入 Settings → Pages，将 Source 设为 GitHub Actions。
 3. 在 Settings → Secrets and variables → Actions → Variables 中将仓库变量 `PAGES_ENABLED` 设为 `true`。
 4. 在 Actions → Website 选择 `main` 并运行工作流，或推送一次 `main`。构建与测试成功后，GitHub Pages 会发布 `dist/` 到 `https://puzuo.github.io/`。
@@ -51,14 +58,31 @@ SITE_ORIGIN=https://puzuo.github.io node tests/seo.mjs
 
 ### 更新框架快照
 
-在已安装框架依赖的 Python 环境中使用可信的干净 Git 检出。默认位置为 `../Puzuo`，也可以指定 `PUZUO_DIR`。脚本仅读取框架，更新官网的组件声明、命令简介、Schema、受 Git 跟踪的模型配方和品牌素材。更新后检查差异，并核对手写命令参数。
+在已安装框架依赖的 Python 环境中使用可信的干净 Git 检出。默认位置为 `../Puzuo`，也可以指定 `PUZUO_DIR`。脚本读取框架的组件声明、命令简介、Schema、已跟踪的配方和品牌素材。框架 Logo 自带系统深色样式，文档站按页面主题切换两份独立 SVG，均保留原来的图形路径。
+
+```bash
+python -B scripts/snapshot.py --check
+```
+
+仅检查时，若内容不一致，脚本会列出差异文件并以非零状态退出。需要更新时，再生成快照并检查改动。
 
 ```bash
 python -B scripts/snapshot.py
+git status --short
+git diff --stat
+python -B scripts/snapshot.py --check
 npm run build
 ```
 
+脚本会先校验全部输入，再替换有变化的文件。遇到已下线配方时，请先核对下载链接和手册中的引用。手写的命令参数和支持矩阵需要单独核对。
+
 ### 验证
+
+维护脚本有独立的回归测试，仅使用 Python 标准库，无需安装框架。官网工作流在每次构建前自动运行这些测试。
+
+```bash
+python3 -B -m unittest discover -s tests -p "test_snapshot.py"
+```
 
 构建后运行 `node tests/links.mjs` 检查站内链接和锚点。完整测试需要本机 Chromium，会在回环地址临时启动静态服务器并自动关闭。测试时使用与构建一致的 `SITE_ORIGIN` 和 `SITE_BASE`。
 

@@ -17,7 +17,7 @@ try {
     await page.waitForFunction(() => !!document.querySelector('#app')?.__vue_app__)
     await page.addStyleTag({
       content: `
-      .VPNav,.VPLocalNav,.hero .switches,.hero .actions{display:none!important}
+      .VPNav,.VPLocalNav,.hero .switches,.hero .actions,.hero .project-facts,.hero figcaption{display:none!important}
       .hero{height:630px;width:1200px;padding:68px;gap:4%;background:linear-gradient(115deg,#fff 44%,#edf3ff)}
       .hero .wordmark{display:flex;align-items:center;font-size:74px;gap:16px;margin:0 0 28px}
       .hero img{width:92px;height:92px}

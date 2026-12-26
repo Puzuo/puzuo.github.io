@@ -2,6 +2,8 @@
 import { ref } from 'vue'
 import {
   Search,
+  FileCode2,
+  ArrowDown,
   Layers,
   MessageSquare,
   FileText,
@@ -12,7 +14,12 @@ import {
 import { useSite } from './site'
 import Tensor from './Tensor.vue'
 const { t } = useSite()
-const models = [t('多任务预测', 'Multi-task'), t('双塔检索', 'Retrieval'), t('混合网络', 'Hybrid network')]
+defineEmits(['view-recipe'])
+const models = [
+  { id: 'assembly', title: t('多任务预测', 'Multi-task') },
+  { id: 'dual-tower', title: t('双塔检索', 'Retrieval') },
+  { id: 'hybrid', title: t('混合网络', 'Hybrid network') },
+]
 const mode = ref(0)
 const tasks = [
   [CheckCircle2, 'Linear', t('二分类', 'Binary'), t('概率', 'Probability')],
@@ -21,16 +28,16 @@ const tasks = [
 ]
 </script>
 <template>
-  <figure class="architecture" :aria-label="models[mode]">
+  <figure class="architecture" :aria-label="models[mode].title">
     <div class="switches" role="group" :aria-label="t('切换模型结构', 'Switch architecture')">
       <button
         v-for="(model, i) in models"
-        :key="model"
+        :key="model.id"
         type="button"
         @click="mode = i"
         :aria-pressed="mode === i"
       >
-        {{ model }}
+        {{ model.title }}
       </button>
     </div>
     <div class="scene" aria-live="polite">
@@ -40,7 +47,7 @@ const tasks = [
           <Tensor />
           <div>
             <strong>Qwen3 <span>LoRA</span></strong>
-            <small>{{ t('共享主干 · 均值池化', 'Shared backbone · Mean pooling') }}</small>
+            <small>{{ t('共享主干 · 注意力池化', 'Shared · Attention pooling') }}</small>
           </div>
         </div>
         <div class="branches">
@@ -106,12 +113,20 @@ const tasks = [
         <strong class="result">{{ t('池化 → MLP 评分', 'Pooling → MLP scores') }}</strong>
       </div>
     </div>
+    <figcaption>
+      <a href="#recipes-title" @click="$emit('view-recipe', models[mode].id)">
+        <FileCode2 :size="15" aria-hidden="true" />
+        <code>{{ models[mode].id }}/model.yaml</code>
+        <span>{{ t('查看配方', 'View recipe') }}</span>
+        <ArrowDown :size="14" aria-hidden="true" />
+      </a>
+    </figcaption>
   </figure>
 </template>
 
 <style scoped>
 .architecture {
-  --wire: #8aabe9;
+  --wire: #84a8e9;
   --surface: var(--vp-c-bg);
   --edge: #ceddf7;
   isolation: isolate;
@@ -128,12 +143,43 @@ const tasks = [
 }
 .architecture::before {
   position: absolute;
-  inset: 0;
+  inset: -16px -3%;
   content: '';
   z-index: -1;
+  --line: color-mix(in srgb, var(--wire) 17%, transparent);
+  background:
+    linear-gradient(to right, var(--line) 1px, transparent 1px) center / 26px 26px,
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px) center / 26px 26px,
+    radial-gradient(ellipse, var(--vp-c-brand-soft), transparent 72%);
+  mask-image: radial-gradient(ellipse closest-side, black 38%, transparent 118%);
 }
-.architecture::before {
-  background: radial-gradient(ellipse, var(--vp-c-brand-soft), transparent 68%);
+.architecture .switches {
+  background: var(--surface);
+  box-shadow: 0 4px 15px #14295508;
+}
+.architecture .switches button[aria-pressed='true'] {
+  background: var(--vp-c-brand-soft);
+  box-shadow: none;
+}
+figcaption a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--vp-c-brand-1);
+}
+figcaption code {
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  margin-right: 6px;
+}
+figcaption a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+figcaption {
+  margin-top: 14px;
 }
 .input-node,
 .backbone,
@@ -462,6 +508,9 @@ const tasks = [
   .stack span {
     font-size: 12px;
     gap: 2px;
+  }
+  .stack b {
+    white-space: nowrap;
   }
   .towers .input-node {
     padding-inline: 10px;

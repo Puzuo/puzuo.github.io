@@ -1,15 +1,32 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="content/public/brand/white.svg">
-  <img src="content/public/brand/black.svg" width="48" alt="Puzuo 铺作">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="content/public/brand/white.svg">
+    <img src="content/public/brand/black.svg" width="56" alt="Puzuo 铺作">
+  </picture>
+</p>
+<h1 align="center">Puzuo · Website and documentation</h1>
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
+<p align="center">
+  <a href="https://github.com/Puzuo/puzuo.github.io/actions/workflows/pages.yml"><img alt="Website CI" src="https://github.com/Puzuo/puzuo.github.io/actions/workflows/pages.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-2563eb"></a>
+</p>
+<p align="center">
+  <a href="https://puzuo.github.io/en/">Home</a> ·
+  <a href="https://puzuo.github.io/en/docs/">Documentation</a> ·
+  <a href="https://puzuo.github.io/en/components/">Components</a> ·
+  <a href="https://github.com/SolDawn/Puzuo">Framework</a>
+</p>
 
-# Puzuo · Website and official documentation
+Puzuo builds and trains decision models for text and image–text tasks. This repository powers the project website, bilingual guides and searchable component catalog. Each example connects a model design to the YAML, data and commands you need to try it locally.
 
-**English** · [简体中文](README.zh-CN.md)
+## Start with a task
 
-[Puzuo](https://github.com/SolDawn/Puzuo) is an open-source framework for building and training decision models for text and image–text tasks. This repository contains the project homepage, English and Chinese guides, runnable recipe examples and the component catalog.
-
-[Contribute a change](CONTRIBUTING.md) · [Report a documentation issue](https://github.com/Puzuo/puzuo.github.io/issues/new?template=documentation.md) · [Framework issues](https://github.com/SolDawn/Puzuo/issues)
+| I want to… | Open |
+| --- | --- |
+| Train my first model | [Installation](https://puzuo.github.io/en/docs/installation/) · [CPU quickstart](https://puzuo.github.io/en/docs/quickstart/) |
+| Choose a model architecture | [Recipe library](https://puzuo.github.io/en/docs/recipes/) · [Compatibility](https://puzuo.github.io/en/docs/compatibility/) |
+| Bring my own data or task head | [Prepare a dataset](https://puzuo.github.io/en/docs/own-data/) · [Write a scoring head](https://puzuo.github.io/en/docs/custom-head/) |
+| Improve a guide | [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/SolDawn/Puzuo/issues/new?template=documentation.yml) |
 
 ## Find the source
 
@@ -37,7 +54,7 @@ Open the local URL printed by VitePress. Visit `/docs/quickstart/` and `/en/docs
 
 ## Make your first contribution
 
-A clearer explanation, a corrected command or a translation is welcome. For example, edit the installation paragraph in [guides.mjs](handbook/guides.mjs). Each `t(Chinese, English)` pair supplies both pages. Edit the source, then check the rendered result.
+Edit the installation instructions in [guides.mjs](handbook/guides.mjs), for example. Each `t(Chinese, English)` pair supplies both pages. The build regenerates the pages in `content/docs/` and `content/en/docs/`, so keep your edits in the handbook.
 
 ```bash
 npm run build
@@ -45,7 +62,7 @@ node tests/links.mjs
 node tests/seo.mjs
 ```
 
-Open a pull request with the page path, what changed and how you checked it. If you only write one language, flag the translation for review. See the [contribution guide](CONTRIBUTING.md) for browser tests and new pages, and the [maintainer notes](MAINTAINING.md) for framework snapshots and deployment.
+Open a pull request with the page path, what changed and how you checked it. For documentation issues, include the URL and language in the [framework issue tracker](https://github.com/SolDawn/Puzuo/issues/new?template=documentation.yml). If you only write one language, flag the translation for review. See the [contribution guide](CONTRIBUTING.md) for browser tests and new pages, and the [maintainer notes](MAINTAINING.md) for framework snapshots and deployment.
 
 ## License
 

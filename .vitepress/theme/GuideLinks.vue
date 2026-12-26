@@ -1,6 +1,8 @@
 <script setup>
 import {
   Rocket,
+  Download,
+  GraduationCap,
   Layers,
   Grid2X2,
   Puzzle,
@@ -20,6 +22,18 @@ const links = [
     'docs/quickstart/',
     t('快速开始', 'Quickstart'),
     t('在 CPU 上跑通第一个模型', 'Run a first model on CPU'),
+  ],
+  [
+    Download,
+    'docs/installation/',
+    t('安装指南', 'Installation'),
+    t('选择 CPU 或 GPU 环境并验证安装', 'Set up and verify a CPU or GPU environment'),
+  ],
+  [
+    GraduationCap,
+    'docs/tutorial/',
+    t('实战教程', 'Hands-on labs'),
+    t('组装多任务模型，再换成自己的数据', 'Build a multi-task model and use your own data'),
   ],
   [
     Layers,
