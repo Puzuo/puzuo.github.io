@@ -6,7 +6,7 @@ const scenarios = [
   [
     FileCheck2,
     t('材料审核', 'Document review'),
-    t('根据申请材料判断是否需要人工复核', 'Flag applications that need a second review'),
+    t('用决策模型判断哪些申请需要人工复核', 'Use a decision model to flag applications for review'),
     t('复核概率', 'Review probability'),
     'own-data',
   ],
@@ -49,8 +49,8 @@ const scenarios = [
     <p>
       {{
         t(
-          '铺作面向输出格式明确的预测任务，例如返回类别、概率、分数或排序结果。开放式对话和文章续写需要另外实现生成与训练逻辑。',
-          'Puzuo predicts structured outputs such as labels, probabilities, scores and rankings. Open-ended chat and text completion require additional generation and training logic.',
+          '内置配方覆盖分类、评分、排序、检索与图文匹配。开放式对话和文章续写需要另外实现生成与训练逻辑。',
+          'Built-in recipes cover classification, scoring, ranking, retrieval and image–text matching. Open-ended chat and text completion require additional generation and training logic.',
         )
       }}
     </p>

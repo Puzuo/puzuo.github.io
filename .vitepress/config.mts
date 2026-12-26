@@ -23,8 +23,8 @@ function locale(en: boolean) {
     lang: en ? 'en-US' : 'zh-CN',
     title: en ? 'Puzuo' : 'Puzuo 铺作',
     description: en
-      ? 'Puzuo (铺作) is an open-source decision model assembly and training framework. Use YAML to train, evaluate and export classifiers, scoring models, dual encoders and image–text matchers.'
-      : '铺作（Puzuo）是一个开源的决策模型组装与训练框架。用 YAML 组合预训练主干、网络层和任务头，训练、评估并导出文本分类、评分、排序、双塔检索和图文匹配模型。',
+      ? 'Puzuo (铺作) is an open-source framework for model assembly and training. Combine backbones, layers and task heads in YAML, then train, evaluate and export models.'
+      : '铺作（Puzuo）是一个开源的模型组装与训练框架。用 YAML 组合预训练主干、网络层和任务头，构建多任务模型、双塔检索模型和图文匹配模型，统一训练、评估与导出。',
     themeConfig: {
       nav: [
         { text: en ? 'Home' : '首页', link: prefix, activeMatch: '^' + prefix + '(?:index.html)?$' },

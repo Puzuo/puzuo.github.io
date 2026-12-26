@@ -118,7 +118,7 @@ async function run() {
       await checkBrand(name)
     }
     await page.mouse.move(0, 0)
-    assert.match(await page.locator('.hero h1').innerText(), /铺作[\s\S]*决策模型组装与训练框架/)
+    assert.match(await page.locator('.hero h1').innerText(), /铺作\s*模型组装与训练框架$/)
     assert.match(await page.locator('.VPNavBarTitle').innerText(), /铺作/)
     const navLinks = page.locator('.VPNavBarMenu a')
     const checkNav = async (prefix) => {
@@ -182,6 +182,10 @@ async function run() {
       assert.equal(await page.locator('.feature-grid article').count(), 6)
       assert.equal(await page.locator('.reasons article').count(), 3)
       assert.equal(await page.locator('.scenarios a').count(), 5)
+      assert.match(
+        await page.locator('.scenarios').innerText(),
+        locale === 'zh' ? /决策模型/ : /decision model/,
+      )
       const workbench = page.locator('.interfaces')
       const views = workbench.locator('.switches button')
       assert.equal(await views.count(), 4)
@@ -272,7 +276,10 @@ async function run() {
     await open('en/')
     await checkNav('en/')
     await checkBrand('Puzuo')
-    assert.match(await page.locator('.hero h1').innerText(), /Build and train decision models/i)
+    assert.match(
+      await page.locator('.hero h1').innerText(),
+      /Puzuo\s*A Framework for\s+Model Assembly and Training$/,
+    )
     await logo('white')
     await shot('puzuo-english')
     await checkRepo('puzuo-github-dark')

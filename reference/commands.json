@@ -15,7 +15,7 @@
   "check": "Validate a recipe and preview scoring positions.",
   "train": "Train a model and print its run directory.",
   "evaluate": "Evaluate a saved checkpoint on labeled data.",
-  "export": "Export a checkpoint as a standalone decision model.",
+  "export": "Export a trained model for inference.",
   "infer": "Answer a JSON request with an exported model.",
   "inspect": "Inspect label distributions and overlap in raw datasets.",
   "components": "Browse framework support and manage project components.",

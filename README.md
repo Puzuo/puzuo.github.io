@@ -17,7 +17,7 @@
   <a href="https://github.com/SolDawn/Puzuo">Framework</a>
 </p>
 
-Puzuo builds and trains decision models for text and image–text tasks. This repository powers the project website, bilingual guides and searchable component catalog. Each example connects a model design to the YAML, data and commands you need to try it locally.
+**Puzuo is an open-source framework for model assembly and training.** Use YAML recipes to connect backbones, layers and task heads for multi-task classification, retrieval and image–text matching. This repository powers the project website, bilingual guides and searchable component catalog. Each example connects a model design to the YAML, data and commands you need to try it locally.
 
 ## Start with a task
 

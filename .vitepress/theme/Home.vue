@@ -125,14 +125,16 @@ const resources = [
       <div>
         <h1>
           <span class="wordmark">{{ t('铺作', 'Puzuo') }}</span>
-          <template v-if="zh()"><span class="emphasis">决策模型</span>组装与训练框架</template>
-          <template v-else>Build and train <span class="emphasis">decision models</span></template>
+          <template v-if="zh()"><span class="emphasis">模型组装</span>与训练框架</template>
+          <template v-else
+            >A Framework for <span class="emphasis">Model Assembly and Training</span></template
+          >
         </h1>
         <p>
           {{
             t(
-              '铺作是面向文本与图文任务的开源框架。用 YAML 组合预训练主干、网络层和任务头，用同一套流程训练、评估并导出分类器、评分模型、双塔检索和图文匹配模型。',
-              'Combine pretrained backbones, layers and task heads in YAML. Train, evaluate and export text classifiers, scoring models, dual encoders and image–text matchers with one open-source framework.',
+              '用 YAML 组合预训练主干、网络层和任务头。从多任务分类到双塔检索、图文匹配，在同一个开源框架中完成训练、评估与导出。',
+              'Combine pretrained backbones, layers and task heads in YAML. Train, evaluate and export multi-task classifiers, dual encoders and image–text models in one open-source framework.',
             )
           }}
         </p>

@@ -73,7 +73,7 @@ for (const lang of ['zh', 'en']) {
   const docs = '/' + prefix + 'docs/'
   const depth = t(0, 1)
   for (const [slug, name, title, description] of [
-    ['', 'Home', t('决策模型组装与训练框架', 'Decision model assembly and training framework')],
+    ['', 'Home', t('模型组装与训练框架', 'A Framework for Model Assembly and Training')],
     [
       'components/',
       'Catalog',
@@ -276,8 +276,8 @@ for (const lang of ['zh', 'en']) {
   pages[''] = [
     t('使用文档', 'Documentation'),
     t(
-      '铺作（Puzuo）是一个开源的决策模型组装与训练框架。用 YAML 配方定义文本或图文任务、模型结构和输出格式，再用标注样本训练。例如，输入一份材料，模型可以同时预测复核概率、下一步行动和紧急程度。',
-      'Puzuo is an open-source framework for building and training decision models. Define text or image–text tasks, model architecture and outputs in YAML, then train on labeled examples. From one document, a model can predict the probability of review, the next action and the urgency level.',
+      '铺作（Puzuo）是一个开源的模型组装与训练框架。用 YAML 配方连接主干、网络层和任务头，搭建多任务、双塔或多分支网络。本指南从准备数据开始，介绍如何检查配方、训练模型、评估效果并验证导出结果。',
+      'Puzuo is an open-source framework for model assembly and training. Connect backbones, layers and task heads in YAML to build multi-task, dual-encoder or multi-branch networks. Learn to prepare data, check recipes, train models and verify exports.',
     ),
     [t('快速入口', 'Quick links'), entry('GuideLinks', depth + 2)],
     [

@@ -38,7 +38,19 @@ for (const path of paths) {
   titles.add(title)
   descriptions.add(desc)
   assert.match(meta('keywords'), /Puzuo, 铺作/)
-  if (!route) assert.match(desc, en ? /model assembly and training framework/ : /组装与训练框架/)
+  if (!route) {
+    assert.ok(
+      title.includes(en ? 'A Framework for Model Assembly and Training' : '模型组装与训练框架'),
+      url,
+    )
+    assert.ok(meta('keywords').includes(en ? 'model assembly' : '模型组装'), url)
+  }
+  if (!route || route === 'docs/') {
+    assert.ok(
+      desc.includes(en ? 'framework for model assembly and training' : '开源的模型组装与训练框架'),
+      url,
+    )
+  }
   const image = 'share/' + (en ? 'en' : 'zh') + '.png'
   assert.ok(existsSync('dist/' + image))
   for (const type of ['og', 'twitter']) {
@@ -69,6 +81,8 @@ for (const path of paths) {
   assert.equal(page.description, desc)
   if (!route) {
     assert.equal(find('WebSite').url, root)
+    assert.equal(find('SoftwareApplication').description, desc)
+    assert.equal(find('SoftwareSourceCode').description, desc)
     assert.equal(find('Organization').name, 'Puzuo')
     assert.equal(find('SoftwareApplication')['@id'], page.mainEntity['@id'])
     assert.equal(

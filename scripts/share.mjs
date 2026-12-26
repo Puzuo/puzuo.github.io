@@ -22,7 +22,7 @@ try {
       .hero .wordmark{display:flex;align-items:center;font-size:74px;gap:16px;margin:0 0 28px}
       .hero img{width:92px;height:92px}
       .hero p{font-size:20px;line-height:1.65;margin:22px 0 0}
-      .hero h1:lang(en){font-size:42px}
+      .hero h1:lang(en){font-size:38px}
       .hero h1:lang(zh){font-size:42px}
       .hero .scene{margin:0}
     `,
