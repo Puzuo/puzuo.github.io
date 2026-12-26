@@ -15,6 +15,19 @@
 
 推送至 `main`、向 `main` 提交拉取请求或手动运行 Actions 中的 Website 工作流，都会构建中英文页面并检查链接和浏览器交互。仓库私有或变量 `PAGES_ENABLED` 未设为 `true` 时，会跳过产物上传和部署。拉取请求只运行构建和测试。
 
+### 构建依赖
+
+VitePress 1.6.4 默认依赖 Vite 5。当前在 [package.json](package.json) 中为 VitePress 单独指定 Vite 6.4 的修复版本，锁文件同时固定了相应的 esbuild。请用 `npm ci` 按锁文件安装。升级 VitePress 时，先核对其支持的 Vite 版本。若上游已包含修复，可移除对应的 `overrides`，更新锁文件并重新验证开发预览和静态站点。
+
+```bash
+npm ci
+npm ls vitepress vite esbuild
+npm run build
+CHROME_BIN=/path/to/chromium npm test
+```
+
+最后在本机用 `npm run dev` 打开首页和英文安装指南，确认开发模式下的导航正常。
+
 ### 正式上线时
 
 1. 确认官网引用的框架仓库、安装版本和示例均可访问。核对源码、提交历史、`content/public/` 中的下载文件及框架链接。公开仓库后，历史记录也会公开。
