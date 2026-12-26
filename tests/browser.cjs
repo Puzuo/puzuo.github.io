@@ -64,6 +64,13 @@ async function run() {
     const checkBrand = async (name) => {
       assert.equal((await page.locator('.VPNavBarTitle a').innerText()).trim(), 'Puzuo 铺作')
       assert.equal(await page.locator('.hero .wordmark').innerText(), name)
+      const colors = await page
+        .locator('.hero h1')
+        .evaluate((heading) =>
+          [heading, ...heading.querySelectorAll('*')].map((el) => getComputedStyle(el).color),
+        )
+      const dark = await page.locator('html').evaluate((el) => el.classList.contains('dark'))
+      assert.deepEqual([...new Set(colors)], [dark ? 'rgb(250, 250, 250)' : 'rgb(23, 23, 23)'])
       assert.doesNotMatch(await page.locator('.hero').innerText(), /v?\d+\.\d+\.\d+/)
     }
     const checkRepo = async (name) => {

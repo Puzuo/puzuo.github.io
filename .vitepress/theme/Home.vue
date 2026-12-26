@@ -125,9 +125,9 @@ const resources = [
       <div>
         <h1>
           <span class="wordmark">{{ t('铺作', 'Puzuo') }}</span>
-          <template v-if="zh()"><span class="emphasis">模型组装</span>与训练框架</template>
+          <template v-if="zh()">模型组装与训练框架</template>
           <template v-else
-            >A Framework for <span class="emphasis">Model Assembly and Training</span></template
+            >A Framework for <span class="title-line">Model Assembly and Training</span></template
           >
         </h1>
         <p>

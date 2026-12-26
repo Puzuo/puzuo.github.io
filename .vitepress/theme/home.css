@@ -14,16 +14,20 @@
   min-height: 552px;
 }
 .hero h1 {
+  color: #171717;
   font-size: clamp(25px, 3.12vw, 40px);
   letter-spacing: -0.035em;
   line-height: 1.28;
   font-weight: 710;
   text-wrap: balance;
 }
+.dark .hero h1 {
+  color: #fafafa;
+}
 .hero h1:lang(en) {
   font-size: clamp(25px, 3.1vw, 39px);
 }
-.hero h1:lang(en) .emphasis {
+.hero .title-line {
   display: block;
 }
 .wordmark {
@@ -37,7 +41,6 @@
 .wordmark:lang(zh) {
   letter-spacing: 0;
 }
-.emphasis,
 .more,
 .copy-action:hover,
 .site-foot a:hover {
