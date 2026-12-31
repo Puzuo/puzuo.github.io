@@ -7,8 +7,8 @@
 <h1 align="center">Puzuo · Website and documentation</h1>
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 <p align="center">
-  <a href="https://github.com/Puzuo/puzuo.github.io/actions/workflows/pages.yml"><img alt="Website CI" src="https://github.com/Puzuo/puzuo.github.io/actions/workflows/pages.yml/badge.svg?branch=main"></a>
-  <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-2563eb"></a>
+  <a href="https://github.com/Puzuo/puzuo.github.io/actions/workflows/pages.yml"><img alt="Website CI" src="https://img.shields.io/github/actions/workflow/status/Puzuo/puzuo.github.io/pages.yml?branch=main&style=for-the-badge&label=CI&labelColor=0f172a&color=2ea043"></a>
+  <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-3e78fa?style=for-the-badge&labelColor=0f172a"></a>
 </p>
 <p align="center">
   <a href="https://puzuo.github.io/en/">Home</a> ·
