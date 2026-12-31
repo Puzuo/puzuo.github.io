@@ -21,9 +21,9 @@ For a **new page**, follow an existing entry in [guides.mjs](handbook/guides.mjs
 
 **新增页面**时，可以参考 [guides.mjs](handbook/guides.mjs) 的现有条目。为页面选择稳定的路径名和独立标题，首段说明读者能完成什么任务，这段文字也会成为搜索摘要。在 [scripts/sync.mjs](scripts/sync.mjs) 的 `groups` 中加入路径名，并用 `link('slug')` 从相关指南链接到新页面。
 
-Edit sources in `handbook/`, `scripts/` and `.vitepress/theme/`. The build regenerates `content/docs/`, `content/en/docs/`, page entry files and `.vitepress/generated/`. For framework-derived files, see [snapshot updates](MAINTAINING.md#更新框架快照).
+Edit sources in `handbook/`, `scripts/` and `.vitepress/theme/`. The build regenerates `content/docs/`, `content/en/docs/`, page entry files and `.vitepress/generated/`. For framework-derived files, see [snapshot updates](MAINTAINING.md#updating-framework-snapshots).
 
-请修改 `handbook/`、`scripts/` 和 `.vitepress/theme/` 中的源文件。构建会重新生成 `content/docs/`、`content/en/docs/`、页面入口和 `.vitepress/generated/`。涉及框架自动生成的内容，请参考[更新框架快照](MAINTAINING.md#更新框架快照)。
+请修改 `handbook/`、`scripts/` 和 `.vitepress/theme/` 中的源文件。构建会重新生成 `content/docs/`、`content/en/docs/`、页面入口和 `.vitepress/generated/`。涉及框架自动生成的内容，请参考[更新框架快照](MAINTAINING.md#updating-framework-snapshots)。
 
 ## Verify the change · 验证改动
 

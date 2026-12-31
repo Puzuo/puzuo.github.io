@@ -70,8 +70,8 @@ export function guides({ t, link, code, table, recipe, yaml }) {
         t('打开拼装画布', 'Open the assembly canvas'),
         bash('puzuo dashboard ./puzuo-sandbox'),
         t(
-          '打开终端显示的地址，载入 recipes/triage/model.yaml。把 noul 的评分头从 linear 改成 ordinal，运行检查。二分类任务不接受有序评分头，工作台会保留草稿。手动改回 linear 再检查一次。',
-          'Open the URL shown in your terminal and load recipes/triage/model.yaml. Change the noul head from linear to ordinal and run the check. The binary task rejects an ordinal head. The workbench keeps your draft. Switch it back to linear and check again.',
+          '打开终端显示的地址，载入沙箱里的 recipes/triage/model.yaml。把问题 noul 的评分头从 linear 改成 ordinal，运行检查。二分类任务不接受有序评分头，工作台会保留草稿。手动改回 linear 再检查一次。',
+          'Open the URL shown in your terminal and load recipes/triage/model.yaml from the sandbox. Change the head of the noul question from linear to ordinal and run the check. The binary task rejects an ordinal head. The workbench keeps your draft. Switch it back to linear and check again.',
         ),
       ],
       [
@@ -259,9 +259,24 @@ export function guides({ t, link, code, table, recipe, yaml }) {
         link('artifacts'),
       ],
       [
+        t('导出结构图', 'Export the diagram'),
+        t(
+          '先运行分析，再点「结构图」查看可缩放的连接预览，并把当前网络导出为独立 SVG。参数量会标注在图上，导出的文件可以直接在浏览器中打开。',
+          'Run the analysis first, then open Diagram for a zoomable preview and export the current graph as a standalone SVG. Parameter counts appear on the graph, and the exported file opens directly in a browser.',
+        ),
+      ],
+      [
+        t('局域网与只读访问', 'LAN and read-only access'),
+        bash('puzuo dashboard --lan\npuzuo dashboard --lan --read-only'),
+        t(
+          '`--lan` 在可信局域网内共享工作台，终端会打印 Network 地址和新生成的访问令牌，其他设备打开后需要输入令牌。用环境变量 `PUZUO_DASHBOARD_TOKEN` 可以固定令牌；`--read-only` 只开放查看日志、预测和模型文件，不允许修改配方或启动任务。局域网使用明文 HTTP，跨网络访问请用 SSH 隧道或 TLS 反向代理。',
+          '`--lan` shares the workbench on a trusted LAN. The terminal prints a Network URL and a fresh access token; other devices must enter the token. Set PUZUO_DASHBOARD_TOKEN to use a fixed token. With --read-only, viewers can inspect logs, predictions and model files but cannot edit recipes or start jobs. LAN traffic uses plain HTTP; use an SSH tunnel or a TLS reverse proxy across networks.',
+        ),
+      ],
+      [
         t('选择导出方式', 'Choose an export format'),
         t(
-          '确定训练版本和检查点。多分支或自定义计算图优先使用原生包。若应用要求 HF 或 ONNX，先核对支持能力矩阵中的结构限制。',
+          '确定训练版本和检查点。多分支或自定义计算图优先使用原生包。若应用要求 HF 或 ONNX，先核对兼容性矩阵中的结构限制。',
           'Identify the run and checkpoint. Prefer a native package for branching or custom graphs. If your application requires HF or ONNX, check the architecture constraints first.',
         ),
         link('compatibility') + ' · ' + link('delivery'),

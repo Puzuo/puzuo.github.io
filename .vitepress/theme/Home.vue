@@ -41,7 +41,7 @@ const strengths = [
   ],
   [
     Layers,
-    t('换结构，复用训练流程', 'Reuse the training workflow'),
+    t('调整结构，流程不变', 'Change the structure, keep the workflow'),
     t(
       '在配方里换主干、选特征层或添加分支。从单路分类器到双塔检索模型，训练、评估和导出的命令都一样。',
       'Swap backbones or add branches in YAML. The same commands train, evaluate and export a classifier or a dual encoder.',
@@ -61,8 +61,8 @@ const features = [
     Network,
     t('网络组装', 'Model composition'),
     t(
-      '选择 Qwen、BERT、BGE 等预训练主干，指定提取哪些层的特征、如何融合，以及将结果送入哪些任务头。',
-      'Choose a backbone such as Qwen, BERT or BGE. Select the layers to read, combine their features and route the result to task heads.',
+      '选择 Qwen、BERT、RoBERTa 等预训练主干，指定提取哪些层的特征、如何融合，以及将结果送入哪些任务头。',
+      'Choose a backbone such as Qwen, BERT or RoBERTa. Select the layers to read, combine their features and route the result to task heads.',
     ),
     'docs/assembly/',
   ],
@@ -133,8 +133,8 @@ const resources = [
         <p>
           {{
             t(
-              '用 YAML 组合预训练主干、网络层和任务头。从多任务分类到双塔检索、图文匹配，在同一个开源框架中完成训练、评估与导出。',
-              'Combine pretrained backbones, layers and task heads in YAML. Train, evaluate and export multi-task classifiers, dual encoders and image–text models in one open-source framework.',
+              '用 YAML 把主干、网络层和任务头组装成模型。从多任务分类到双塔检索、图文匹配，在同一个开源框架中完成检查、训练、评估与导出。',
+              'Assemble backbones, layers and task heads in YAML. Build multi-task classifiers, dual encoders or image–text models, then check, train, evaluate and export them in one open-source framework.',
             )
           }}
         </p>
@@ -165,7 +165,7 @@ const resources = [
         <div class="section-heading">
           <h2>{{ t('为什么选择铺作？', 'Why Puzuo?') }}</h2>
           <a class="more" :href="link('docs/compatibility/')"
-            >{{ t('查看支持能力矩阵', 'View compatibility matrix') }}<ArrowRight :size="16"
+            >{{ t('查看兼容性矩阵', 'View compatibility matrix') }}<ArrowRight :size="16"
           /></a>
         </div>
         <div class="reasons">

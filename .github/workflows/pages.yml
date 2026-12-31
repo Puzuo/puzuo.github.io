@@ -34,15 +34,12 @@ jobs:
       - name: Check links and test the site in Chrome
         run: CHROME_BIN="$(command -v google-chrome)" npm test
 
-      # Builds remain private until publication is explicitly enabled.
       - name: Upload static site
         id: upload
         if: >-
           github.repository == 'Puzuo/puzuo.github.io' &&
-          github.event.repository.private == false &&
           github.event_name != 'pull_request' &&
-          github.ref == 'refs/heads/main' &&
-          vars.PAGES_ENABLED == 'true'
+          github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist

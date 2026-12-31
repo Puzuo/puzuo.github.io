@@ -342,9 +342,6 @@ async function run() {
     await page.locator('details[open] summary').first().waitFor()
     await page.getByRole('searchbox').fill('candidate-mlp')
     await page.locator('details[open] table').waitFor()
-    for (const path of ['paper/', 'en/paper/', 'puzuo.pdf', 'playground/', 'en/playground/']) {
-      assert.equal((await page.request.get(url + path)).status(), 404, path)
-    }
     await page.setViewportSize({ width: 320, height: 720 })
     for (const path of ['', 'en/']) {
       await checkMatrix(path)

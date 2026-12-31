@@ -50,7 +50,7 @@ const links = [
   [
     Boxes,
     'components/',
-    t('组件浏览器', 'Component browser'),
+    t('组件库', 'Component library'),
     t('查参数、依赖和可选值', 'Explore options and dependencies'),
   ],
   [
@@ -74,7 +74,7 @@ const links = [
   [
     Grid2X2,
     'docs/compatibility/',
-    t('支持能力矩阵', 'Compatibility matrix'),
+    t('兼容性矩阵', 'Compatibility matrix'),
     t('查看微调、多卡与导出限制', 'Check tuning, distribution and export limits'),
   ],
   [

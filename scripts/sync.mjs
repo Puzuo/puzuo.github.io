@@ -117,6 +117,17 @@ for (const lang of ['zh', 'en']) {
         .join('　'),
     ],
     [
+      t('通用约定', 'Conventions'),
+      t(
+        '配方里的相对路径以声明它的文件为基准解析，命令行上的相对路径以当前目录为基准。`--output`、`--predictions` 等输出路径必须尚不存在，已有内容不会被覆盖。',
+        'Relative paths inside a recipe resolve against the file that declares them; paths on the command line resolve against the current directory. Output targets such as --output and --predictions must not exist yet; existing content is never overwritten.',
+      ),
+      t(
+        '`check --json` 把进度写到 stderr、报告写到 stdout，可以直接重定向；`evaluate` 在终端显示表格，使用 `--json` 或重定向可获得完整 JSON。设置 `NO_COLOR=1` 可关闭终端颜色。`puzuo check` 发现冲突时以退出码 2 结束，适合接入 CI。',
+        'check --json writes progress to stderr and the report to stdout, so redirection is safe. evaluate prints a table on a terminal; use --json or redirection for the full JSON report. Set NO_COLOR=1 to disable terminal colors. puzuo check exits with code 2 when conflicts are found, which suits CI pipelines.',
+      ),
+    ],
+    [
       t('全部命令', 'All commands'),
       table(
         [t('命令', 'Command'), t('用途', 'Purpose')],

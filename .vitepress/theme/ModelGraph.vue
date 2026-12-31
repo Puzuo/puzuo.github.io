@@ -141,18 +141,6 @@ const tasks = [
   --edge: #334464;
   --surface: #191e29;
 }
-.architecture::before {
-  position: absolute;
-  inset: -16px -3%;
-  content: '';
-  z-index: -1;
-  --line: color-mix(in srgb, var(--wire) 17%, transparent);
-  background:
-    linear-gradient(to right, var(--line) 1px, transparent 1px) center / 26px 26px,
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px) center / 26px 26px,
-    radial-gradient(ellipse, var(--vp-c-brand-soft), transparent 72%);
-  mask-image: radial-gradient(ellipse closest-side, black 38%, transparent 118%);
-}
 .architecture .switches {
   background: var(--surface);
   box-shadow: 0 4px 15px #14295508;

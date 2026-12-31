@@ -24,7 +24,7 @@
 | 我想… | 推荐入口 |
 | --- | --- |
 | 训练第一个模型 | [安装与环境检查](https://puzuo.github.io/docs/installation/) · [CPU 快速开始](https://puzuo.github.io/docs/quickstart/) |
-| 选择合适的网络结构 | [配方库](https://puzuo.github.io/docs/recipes/) · [支持能力矩阵](https://puzuo.github.io/docs/compatibility/) |
+| 选择合适的网络结构 | [配方库](https://puzuo.github.io/docs/recipes/) · [兼容性矩阵](https://puzuo.github.io/docs/compatibility/) |
 | 接入自己的数据或任务头 | [准备数据集](https://puzuo.github.io/docs/own-data/) · [实现评分头](https://puzuo.github.io/docs/custom-head/) |
 | 改进文档 | [贡献指南](CONTRIBUTING.md) · [提交问题](https://github.com/SolDawn/Puzuo/issues/new?template=documentation.yml) |
 
@@ -37,7 +37,7 @@
 | 分步实战教程 | [教程正文](handbook/tutorial.mjs) · [配套示例](content/public/tutorial/recipes/) |
 | 训练、评估与导出 | [操作指南](handbook/operations.mjs) · [命令参考](handbook/commands.mjs) |
 | 配方说明与组件兼容性 | [配方库](handbook/recipes.mjs) · [支持矩阵](handbook/compatibility.mjs) |
-| 组件浏览器 | [组件页面](.vitepress/theme/Catalog.vue) · [接口快照](reference/) |
+| 组件库 | [组件页面](.vitepress/theme/Catalog.vue) · [下拉筛选](.vitepress/theme/SelectMenu.vue) · [接口快照](reference/) |
 
 ## 本地预览
 

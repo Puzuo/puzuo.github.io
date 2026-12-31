@@ -716,6 +716,10 @@
                   "minimum": 0,
                   "maximum": 1
                 },
+                "max_prediction_drift": {
+                  "type": "number",
+                  "minimum": 0
+                },
                 "max_probability_drift": {
                   "type": "number",
                   "minimum": 0,
@@ -920,6 +924,10 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 1
+                },
+                "max_prediction_drift": {
+                  "type": "number",
+                  "minimum": 0
                 },
                 "max_probability_drift": {
                   "type": "number",

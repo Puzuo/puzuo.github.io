@@ -37,7 +37,7 @@
 | Step-by-step tutorials | [Tutorials](handbook/tutorial.mjs) · [Example files](content/public/tutorial/recipes/) |
 | Training, evaluation and export | [Operations](handbook/operations.mjs) · [CLI reference](handbook/commands.mjs) |
 | Recipe descriptions and component compatibility | [Recipes](handbook/recipes.mjs) · [Support matrix](handbook/compatibility.mjs) |
-| Component browser | [Catalog.vue](.vitepress/theme/Catalog.vue) · [Interface snapshots](reference/) |
+| Component library | [Catalog.vue](.vitepress/theme/Catalog.vue) · [SelectMenu.vue](.vitepress/theme/SelectMenu.vue) · [Interface snapshots](reference/) |
 
 ## Preview locally
 

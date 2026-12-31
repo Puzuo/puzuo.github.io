@@ -23,10 +23,10 @@ const links = [
       :href="repo"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Star on GitHub"
+      :aria-label="t('GitHub 仓库', 'GitHub repository')"
     >
       <span class="vpi-social-github" aria-hidden="true"></span>
-      <span><span class="star-on">Star on </span>GitHub</span>
+      <span>GitHub</span>
     </a>
     <PopoverRoot>
       <PopoverTrigger class="repo-more" :aria-label="label" :title="label">
@@ -166,9 +166,6 @@ const links = [
   border-color: var(--vp-c-brand-1);
 }
 @media (max-width: 400px), (min-width: 741px) and (max-width: 850px) {
-  .star-on {
-    display: none;
-  }
   .repo-actions .repo-link {
     padding-inline: 10px;
     gap: 6px;

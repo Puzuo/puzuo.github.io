@@ -129,6 +129,21 @@ export function operations({ t, link, code, table, read }) {
         sh('puzuo train recipes/lora/model.yaml --gpus 0,1 --save-steps 100 --max-restarts 1'),
         link('benchmarks'),
       ],
+      [
+        t('搜索组件与训练组合', 'Search combinations'),
+        t(
+          '在 experiment.yaml 中列出要比较的组件或超参数轴，可以把网格枚举或可复现的随机抽样写成一次 sweep。先试运行确认有效组合，再在单卡或指定的多张卡上排队训练并排名。',
+          'List the component or hyperparameter axes to compare in experiment.yaml and run one sweep over a grid or reproducible random samples. Use a dry run to confirm valid combinations, then queue trials on one device or several and rank them by the objective.',
+        ),
+        sh(
+          'puzuo sweep experiments/example/experiment.yaml --dry-run\npuzuo sweep experiments/example/experiment.yaml --devices cuda:0,cuda:1\npuzuo sweep list\npuzuo sweep show outputs/sweeps/readout-study',
+        ),
+        t(
+          '每次试验在 `trials/<id>/` 下保存配方、日志、状态和运行记录。排名依据 experiment.yaml 中的 objective 和验证集；最终效果请用留出的测试数据另行评估。',
+          'Each trial keeps its recipe, log, status and runs under `trials/<id>/`. Ranking uses the objective and validation split in experiment.yaml; evaluate the winner separately on a held-out test split.',
+        ),
+        link('benchmarks'),
+      ],
     ],
     recovery: [
       t('断点恢复与版本核对', 'Resume and verify a run'),
@@ -255,6 +270,24 @@ export function operations({ t, link, code, table, read }) {
           'This is a subset of the three-head export. Transfer the whole directory, including tokenizer and configuration. Check passed in the verification report and replay a sample request on the receiving system.',
         ),
         link('commands/export'),
+      ],
+      [
+        t('注册版本与本地服务', 'Registry and local serving'),
+        t(
+          '导出目录可以注册为本地版本，再用 `puzuo serve` 提供带动态批处理的 HTTP 推理。注册会复制一份不可变的部署目录并分配版本号；推理服务默认只监听本机回环地址。',
+          'Register an export directory as a local version, then serve HTTP inference with bounded dynamic batching through puzuo serve. Registration copies an immutable deployment directory and assigns a version. The server binds to loopback by default.',
+        ),
+        sh(
+          'puzuo models register outputs/routed/v1/export --name routed\npuzuo models show routed/v1\npuzuo serve routed/v1 --port 8090 --batch-size 8 --wait-ms 5 --concurrency 64',
+        ),
+        sh(
+          "curl -s http://127.0.0.1:8090/health\ncurl -s http://127.0.0.1:8090/predict -H 'Content-Type: application/json' --data-binary @request.json",
+        ),
+        t(
+          '`/predict` 接受单条请求，`/batch` 接受数组，`/metrics` 输出计数，`/docs` 提供接口说明。绑定非回环地址时必须设置 `PUZUO_SERVE_TOKEN`，客户端通过 `Authorization: Bearer <token>` 访问。',
+          '`/predict` accepts one request, `/batch` accepts an array, `/metrics` exposes counters and `/docs` describes the API. Binding beyond loopback requires `PUZUO_SERVE_TOKEN`, sent by clients as `Authorization: Bearer <token>`.',
+        ),
+        link('commands'),
       ],
     ],
     troubleshooting: [

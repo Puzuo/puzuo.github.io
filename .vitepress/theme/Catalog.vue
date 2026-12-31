@@ -1,16 +1,41 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
-import { Search, ChevronDown } from '@lucide/vue'
+import { ref, computed, onMounted, watch } from 'vue'
+import { ChevronDown, Search } from '@lucide/vue'
 import groups from '../../reference/components.json'
+import descriptionsZh from '../../reference/descriptions.zh.json'
+import SelectMenu from './SelectMenu.vue'
 import { useSite } from './site'
-const { t } = useSite()
+const { t, zh } = useSite()
+const describe = (r) => (zh() ? descriptionsZh[r.description] || r.description : r.description)
 const q = ref(''),
   group = ref('')
 onMounted(() => {
   const params = new URLSearchParams(location.search)
   q.value = params.get('q') || ''
   group.value = groups.find((g) => g.id === params.get('group'))?.id || ''
+  watch([q, group], ([query, kind]) => {
+    const next = new URLSearchParams(location.search)
+    for (const [key, value] of [
+      ['q', query],
+      ['group', kind],
+    ]) {
+      if (value) next.set(key, value)
+      else next.delete(key)
+    }
+    const search = next.toString()
+    history.replaceState(history.state, '', location.pathname + (search ? '?' + search : '') + location.hash)
+  })
 })
+const selected = computed({
+  get: () => group.value || 'all',
+  set: (value) => {
+    group.value = value === 'all' ? '' : value
+  },
+})
+const typeOptions = computed(() => [
+  { value: 'all', label: t('全部类型', 'All types') },
+  ...groups.map((g) => ({ value: g.id, label: t(g.zh, g.en) + ' · ' + g.items.length })),
+])
 const results = computed(() =>
   groups
     .filter((g) => !group.value || group.value === g.id)
@@ -33,7 +58,7 @@ const constraints = (rule) =>
 </script>
 <template>
   <main class="wrap tool">
-    <h1>{{ t('组件浏览器', 'Component browser') }}</h1>
+    <h1>{{ t('组件库', 'Component library') }}</h1>
     <p class="intro">
       {{
         t(
@@ -50,12 +75,7 @@ const constraints = (rule) =>
           :placeholder="t('搜索组件或参数', 'Find a component or parameter')"
           :aria-label="t('搜索组件', 'Search components')"
       /></label>
-      <select v-model="group" :aria-label="t('按类型筛选', 'Filter by type')">
-        <option value="">{{ t('全部类型', 'All types') }}</option>
-        <option v-for="g of groups" :key="g.id" :value="g.id">
-          {{ t(g.zh, g.en) }} · {{ g.items.length }}
-        </option>
-      </select>
+      <SelectMenu v-model="selected" :options="typeOptions" :aria-label="t('按类型筛选', 'Filter by type')" />
       <span role="status">{{ results.length }} {{ t('个组件', 'components') }}</span>
     </div>
     <p v-if="!results.length">
@@ -66,7 +86,7 @@ const constraints = (rule) =>
         <code>{{ r.name }}</code><span>{{ t(g.zh, g.en) }} · {{ g.field }}</span
         ><ChevronDown :size="17" />
       </summary>
-      <p>{{ r.description }}</p>
+      <p>{{ describe(r) }}</p>
       <p v-if="r.requires.length">
         {{ t('依赖', 'Requires') }}　<code>{{ r.requires.join(', ') }}</code>
       </p>

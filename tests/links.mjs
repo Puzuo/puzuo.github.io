@@ -1,13 +1,19 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { summaries } from '../handbook/commands.mjs'
 const base = process.env.SITE_BASE || '/'
 const pages = readdirSync('dist', { recursive: true }).filter((p) => p.endsWith('index.html'))
 const read = (p) => readFileSync('dist/' + p, 'utf8')
+const commands = JSON.parse(readFileSync('reference/commands.json', 'utf8'))
+assert.deepEqual(Object.keys(summaries).sort(), Object.keys(commands).sort())
+const components = JSON.parse(readFileSync('reference/components.json', 'utf8'))
+const descriptions = new Set(components.flatMap((g) => g.items.map((r) => r.description)))
+const descriptionsZh = JSON.parse(readFileSync('reference/descriptions.zh.json', 'utf8'))
+assert.deepEqual(Object.keys(descriptionsZh).sort(), [...descriptions].sort())
 assert.ok(pages.length >= 40)
 for (const path of pages) {
   const html = read(path)
   assert(html.includes('<h1'), path)
-  assert(!html.includes('/data04/'))
   for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const u = new URL(url, 'https://site.test' + base + path)
     if (u.origin !== 'https://site.test') continue

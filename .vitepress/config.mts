@@ -67,6 +67,11 @@ export default defineConfig({
     writeFileSync(join(outDir, 'robots.txt'), 'User-agent: *\n' + policy + '\n')
   },
   locales: { root: locale(false), en: locale(true) },
+  vite: {
+    server: {
+      headers: { 'Cache-Control': 'no-store' },
+    },
+  },
   themeConfig: {
     siteTitle: 'Puzuo 铺作',
     logo: { light: '/brand/black.svg', dark: '/brand/white.svg', alt: '' },

@@ -1,6 +1,6 @@
 export function compatibility({ t, link, table, entry }) {
   return [
-    t('支持能力矩阵', 'Compatibility matrix'),
+    t('兼容性矩阵', 'Compatibility matrix'),
     t(
       '按模型结构选择微调和导出方式。这里的支持范围来自内置组件和配方约束，实际组合还取决于权重、插件、硬件和依赖。',
       'Choose a tuning strategy and export format by architecture. The matrix reflects built-in component and recipe constraints. Weights, plugins, hardware and dependencies also affect compatibility.',
